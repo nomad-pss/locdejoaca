@@ -287,7 +287,21 @@ img { max-width: 100%; display: block; }
 
 /* Cardul întreg e un link care deschide galeria */
 .card-link { display: block; color: inherit; text-decoration: none; height: 100%; }
-.card-link:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: -3px; border-radius: var(--radius); }
+/* Chenar pe TOT cardul (poză + text + buton Detalii):
+   - .last-viewed = ultimul produs deschis; rămâne marcat intenționat după ce închizi fereastra,
+     ca să vezi unde ai rămas (main.js îl mută pe cardul nou la fiecare deschidere);
+   - :has(:focus-visible) = cardul pe care ești când navighezi cu tastatura (Tab). */
+.card-link:focus, .btn-details:focus { outline: none; }
+.card.last-viewed,
+.card:has(:focus-visible) {
+  outline: 3px solid var(--color-secondary); outline-offset: 4px;
+  box-shadow: 0 10px 30px rgba(78, 205, 196, .25);
+}
+.card.last-viewed { animation: last-viewed .9s var(--ease-out); }
+@keyframes last-viewed {
+  0% { outline-offset: 14px; outline-color: rgba(78, 205, 196, 0); }
+  100% { outline-offset: 4px; outline-color: var(--color-secondary); }
+}
 .card h3 { padding-bottom: 4px; }
 .card-meta { padding: 0 18px 16px; font-size: .9rem; opacity: .7; }
 .badge {

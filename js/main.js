@@ -287,7 +287,12 @@ function closeDetails() {
   document.body.classList.remove('no-scroll');
   setTimeout(() => { dt.hidden = true; dtImg.removeAttribute('src'); }, 300);
   history.replaceState(null, '', location.pathname + location.search);
-  if (dtState && dtState.focusBack) dtState.focusBack.focus();
+  if (!dtState) return;
+  // Intenționat: ultimul produs deschis rămâne încadrat (tot cardul), ca să vezi unde ai rămas.
+  document.querySelectorAll('.card.last-viewed').forEach((c) => c.classList.remove('last-viewed'));
+  dtState.card.classList.add('last-viewed');
+  // Focusul revine pe card (pentru tastatură), fără să sară pagina
+  if (dtState.focusBack) dtState.focusBack.focus({ preventScroll: true });
 }
 
 // Cardurile cu produse: clic pe card sau pe butonul Detalii
