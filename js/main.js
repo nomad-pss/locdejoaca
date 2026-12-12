@@ -56,6 +56,8 @@ function sendWhatsApp() {
 async function sendEmail(btn) {
   const { rows, name } = buildRequest();
   const data = Object.fromEntries(rows);
+  // Rândul Mesaj apare mereu în email, ca să se vadă clar dacă clientul a scris ceva
+  if (!data.Mesaj) data.Mesaj = '(necompletat)';
   // Câmpuri speciale FormSubmit: subiect, tabel frumos, fără captcha, răspuns direct către client
   data._subject = `Rezervare nouă – ${name}`;
   data._template = 'table';
