@@ -149,39 +149,51 @@ function showPhoto(i, animate = true) {
   if (gal.count > 1) new Image().src = photoUrl(gal.path, (gal.index + 1) % gal.count);
 }
 
-function openGallery(link) {
-  gal = { path: link.dataset.gallery, count: +link.dataset.count || 1, title: link.dataset.title || '', index: 0 };
-  lastFocus = link;
+// Citește galeria dintr-un link: data-gallery, data-count, data-title, data-start
+const galleryFrom = (el) => ({
+  path: el.dataset.gallery, count: +el.dataset.count || 1, title: el.dataset.title || '', start: +el.dataset.start || 0,
+});
+
+function openGallery(g, focusBack) {
+  gal = { path: g.path, count: g.count, title: g.title, index: 0 };
+  lastFocus = focusBack || null;
   lbTitle.textContent = gal.title;
   lb.classList.toggle('single', gal.count < 2);
   lb.hidden = false;
   document.body.classList.add('no-scroll');
-  showPhoto(+link.dataset.start || 0, false);
+  showPhoto(g.start || 0, false);
   requestAnimationFrame(() => lb.classList.add('open'));
   lb.querySelector('.lb-close').focus();
 }
 
 function closeGallery() {
   lb.classList.remove('open');
-  document.body.classList.remove('no-scroll');
+  // Dacă galeria a fost deschisă din fereastra Detalii, pagina rămâne blocată
+  if (dt.hidden) document.body.classList.remove('no-scroll');
   setTimeout(() => { lb.hidden = true; lbImg.removeAttribute('src'); }, 300);
   if (lastFocus) lastFocus.focus();
 }
 
-document.querySelectorAll('[data-gallery]').forEach((link) => {
-  link.addEventListener('click', (e) => { e.preventDefault(); openGallery(link); });
+// Pozele din Spațiu exterior deschid direct galeria
+document.querySelectorAll('.photo[data-gallery]').forEach((link) => {
+  link.addEventListener('click', (e) => { e.preventDefault(); openGallery(galleryFrom(link), link); });
 });
 lb.querySelector('.lb-close').addEventListener('click', closeGallery);
 lb.querySelector('.lb-prev').addEventListener('click', () => showPhoto(gal.index - 1));
 lb.querySelector('.lb-next').addEventListener('click', () => showPhoto(gal.index + 1));
 // Clic pe fundalul întunecat închide galeria
 lb.addEventListener('click', (e) => { if (e.target === lb) closeGallery(); });
-// Tastatură: ← → Esc
+// Tastatură: ← → Esc (întâi galeria, dacă e deschisă; altfel fereastra Detalii)
 document.addEventListener('keydown', (e) => {
-  if (lb.hidden) return;
-  if (e.key === 'Escape') closeGallery();
-  if (e.key === 'ArrowLeft') showPhoto(gal.index - 1);
-  if (e.key === 'ArrowRight') showPhoto(gal.index + 1);
+  if (!lb.hidden) {
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft') showPhoto(gal.index - 1);
+    if (e.key === 'ArrowRight') showPhoto(gal.index + 1);
+  } else if (!dt.hidden) {
+    if (e.key === 'Escape') closeDetails();
+    if (e.key === 'ArrowLeft') dtShow(dtState.index - 1);
+    if (e.key === 'ArrowRight') dtShow(dtState.index + 1);
+  }
 });
 // Telefon: glisare stânga/dreapta
 let touchX = null;
@@ -192,6 +204,137 @@ lb.addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 50) showPhoto(gal.index + (dx < 0 ? 1 : -1));
   touchX = null;
 });
+
+// ===== Fereastra „Detalii" a unui produs =====
+// Pozele: din data-gallery al cardului. Textele: din js/produse.js (window.PRODUSE).
+const dt = document.getElementById('details');
+const dtImg = dt.querySelector('.dt-img');
+const dtThumbs = dt.querySelector('.dt-thumbs');
+const PRODUSE = window.PRODUSE || {};
+let dtState = null; // { g, card, index }
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function dtShow(i) {
+  const { g } = dtState;
+  dtState.index = (i + g.count) % g.count;
+  dtImg.classList.add('changing');
+  const url = photoUrl(g.path, dtState.index);
+  setTimeout(() => {
+    dtImg.onload = () => dtImg.classList.remove('changing');
+    dtImg.src = url;
+    dtImg.alt = `${g.title} – poza ${dtState.index + 1}`;
+    if (dtImg.complete) dtImg.classList.remove('changing');
+  }, reduceMotion ? 0 : 150);
+  dtThumbs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('active', k === dtState.index));
+  const active = dtThumbs.children[dtState.index];
+  if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+}
+
+function openDetails(card, focusBack) {
+  const link = card.querySelector('[data-gallery]');
+  const g = galleryFrom(link);
+  const p = PRODUSE[g.path] || {};
+  const slug = g.path.split('/')[1];
+  dtState = { g, card, index: 0, focusBack };
+
+  // Categoria: „Tematică · mese albe rotunde" sau „Aranjament mese"
+  const isTheme = g.path.startsWith('tematici/');
+  const group = card.dataset.group && document.querySelector(`.filter[data-filter="${card.dataset.group}"]`);
+  dt.querySelector('.dt-cat').textContent = isTheme ? `Tematică${group ? ' · ' + group.textContent.toLowerCase() : ''}` : 'Aranjament mese';
+  dt.querySelector('.dt-title').textContent = g.title;
+
+  // Specificații – doar câmpurile completate
+  const specs = [['Dimensiune', p.dimensiune], ['Capacitate', p.capacitate], ['Consum', p.consum], ['Vârstă recomandată', p.varsta]]
+    .filter(([, v]) => v);
+  const specsEl = dt.querySelector('.dt-specs');
+  specsEl.innerHTML = specs.map(([k, v]) => `<li><span>${k}</span><strong>${esc(v)}</strong></li>`).join('');
+  specsEl.hidden = !specs.length;
+  const priceEl = dt.querySelector('.dt-price');
+  priceEl.textContent = p.pret || '';
+  priceEl.hidden = !p.pret;
+  const descEl = dt.querySelector('.dt-desc');
+  descEl.textContent = p.descriere || '';
+  descEl.hidden = !p.descriere;
+  const pts = dt.querySelector('.dt-points');
+  pts.innerHTML = (p.puncte || []).map((x) => `<li>${esc(x)}</li>`).join('');
+  pts.hidden = !(p.puncte || []).length;
+
+  // Miniaturi
+  dtThumbs.innerHTML = '';
+  for (let k = 0; k < g.count; k++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Poza ${k + 1}`);
+    b.innerHTML = `<img src="${photoUrl(g.path, k)}" alt="" loading="lazy">`;
+    b.addEventListener('click', () => dtShow(k));
+    dtThumbs.appendChild(b);
+  }
+  dt.classList.toggle('single', g.count < 2);
+
+  dt.hidden = false;
+  document.body.classList.add('no-scroll');
+  dt.querySelector('.dt-panel').scrollTop = 0;
+  dtShow(0);
+  requestAnimationFrame(() => dt.classList.add('open'));
+  dt.querySelector('.dt-close').focus();
+  // Link direct către produs, ex. loc.ro/#detalii-candy-house
+  history.replaceState(null, '', `#detalii-${slug}`);
+}
+
+function closeDetails() {
+  dt.classList.remove('open');
+  document.body.classList.remove('no-scroll');
+  setTimeout(() => { dt.hidden = true; dtImg.removeAttribute('src'); }, 300);
+  history.replaceState(null, '', location.pathname + location.search);
+  if (dtState && dtState.focusBack) dtState.focusBack.focus();
+}
+
+// Cardurile cu produse: clic pe card sau pe butonul Detalii
+document.querySelectorAll('#tematici .card, #mese .card').forEach((card) => {
+  const link = card.querySelector('[data-gallery]');
+  link.addEventListener('click', (e) => { e.preventDefault(); openDetails(card, link); });
+  card.querySelector('.btn-details').addEventListener('click', (e) => openDetails(card, e.currentTarget));
+});
+dt.querySelector('.dt-close').addEventListener('click', closeDetails);
+dt.querySelector('.dt-prev').addEventListener('click', () => dtShow(dtState.index - 1));
+dt.querySelector('.dt-next').addEventListener('click', () => dtShow(dtState.index + 1));
+dt.addEventListener('click', (e) => { if (e.target === dt) closeDetails(); });
+// Poza mare: deschide galeria pe tot ecranul, de la poza curentă
+const openZoom = () => openGallery({ ...dtState.g, start: dtState.index }, dt.querySelector('.dt-zoom'));
+dt.querySelector('.dt-zoom').addEventListener('click', openZoom);
+dtImg.addEventListener('click', openZoom);
+// Glisare pe poză (telefon)
+let dtTouchX = null;
+dt.querySelector('.dt-main').addEventListener('touchstart', (e) => { dtTouchX = e.touches[0].clientX; }, { passive: true });
+dt.querySelector('.dt-main').addEventListener('touchend', (e) => {
+  if (dtTouchX === null) return;
+  const dx = e.changedTouches[0].clientX - dtTouchX;
+  if (Math.abs(dx) > 50) dtShow(dtState.index + (dx < 0 ? 1 : -1));
+  dtTouchX = null;
+});
+
+// „Rezervă acum": închide fereastra, alege produsul în formular și duce la formular
+dt.querySelector('.dt-book').addEventListener('click', (e) => {
+  e.preventDefault();
+  const { g } = dtState;
+  const field = form.elements[g.path.startsWith('tematici/') ? 'tematica' : 'aranjament'];
+  const opt = [...field.options].find((o) => o.text === g.title);
+  if (opt) field.value = opt.value || opt.text;
+  closeDetails();
+  setTimeout(() => {
+    document.getElementById('contact').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    field.classList.add('flash');
+    setTimeout(() => field.classList.remove('flash'), 1600);
+  }, 320);
+});
+
+// Deschide direct un produs dacă adresa are #detalii-<nume>
+const deepLink = location.hash.match(/^#detalii-(.+)$/);
+if (deepLink) {
+  const link = document.querySelector(`#tematici [data-gallery$="/${CSS.escape(deepLink[1])}"], #mese [data-gallery$="/${CSS.escape(deepLink[1])}"]`);
+  if (link) openDetails(link.closest('.card'), link);
+}
 
 // ===== Efecte legate de poziția derulării =====
 const header = document.querySelector('.site-header');

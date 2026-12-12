@@ -340,6 +340,92 @@ img { max-width: 100%; display: block; }
 .js .card.reveal.visible.done { transition: transform .4s var(--ease-bounce), box-shadow .4s, opacity .3s; transition-delay: 0s; }
 .js .card.reveal.visible.done:hover { transform: translateY(-8px) rotate(-.6deg); }
 
+/* ===== Buton „Detalii" pe card ===== */
+.card { display: flex; flex-direction: column; }
+.card-link { flex: 1; }
+.btn-details {
+  align-self: flex-start; margin: 0 18px 18px;
+  font: inherit; font-family: var(--font-title); font-weight: 600; font-size: .95rem; cursor: pointer;
+  padding: 7px 18px; border-radius: 999px;
+  border: 2px solid var(--color-primary); background: transparent; color: var(--color-primary);
+  transition: background .25s, color .25s, transform .3s var(--ease-bounce);
+}
+.btn-details span { display: inline-block; transition: transform .3s var(--ease-bounce); }
+.btn-details:hover, .card:hover .btn-details { background: var(--color-primary); color: #fff; }
+.btn-details:hover span, .card:hover .btn-details span { transform: translateX(4px); }
+
+/* ===== Fereastra „Detalii" ===== */
+.details {
+  position: fixed; inset: 0; z-index: 150;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(20, 22, 36, .6);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .3s;
+}
+.details[hidden] { display: none; }
+.details.open { opacity: 1; }
+.dt-panel {
+  position: relative; width: min(1040px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  background: #fff; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  transform: translateY(40px) scale(.95); transition: transform .45s var(--ease-bounce);
+}
+.details.open .dt-panel { transform: none; }
+.details .dt-close { position: absolute; top: 14px; right: 14px; z-index: 3; background: rgba(255,255,255,.92); color: var(--color-dark); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.details .dt-close:hover { color: #fff; background: var(--color-primary); }
+
+.dt-media { padding: 22px; background: var(--color-light); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.dt-main { position: relative; border-radius: 18px; overflow: hidden; background: #eadfce; aspect-ratio: 4 / 3; }
+.dt-img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: opacity .25s, transform .4s var(--ease-out); }
+.dt-img.changing { opacity: 0; transform: scale(1.03); }
+.details .dt-main .lb-btn { position: absolute; top: 50%; translate: 0 -50%; width: 42px; height: 42px; font-size: 1.6rem; background: rgba(255,255,255,.85); color: var(--color-dark); }
+.details .dt-main .lb-btn:hover { color: #fff; background: var(--color-primary); }
+.dt-prev { left: 10px; }
+.dt-next { right: 10px; }
+.dt-zoom {
+  position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 10px; border: none; cursor: pointer;
+  background: rgba(45,48,71,.7); color: #fff; font-size: 1.1rem;
+}
+.details.single .dt-prev, .details.single .dt-next, .details.single .dt-thumbs { display: none; }
+.dt-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.dt-thumbs button {
+  flex: 0 0 72px; height: 54px; padding: 0; border: 3px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer;
+  background: #eadfce; opacity: .6; transition: opacity .2s, border-color .2s, transform .25s var(--ease-bounce);
+}
+.dt-thumbs button:hover { opacity: 1; transform: translateY(-2px); }
+.dt-thumbs button.active { opacity: 1; border-color: var(--color-primary); }
+.dt-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+.dt-info { padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.dt-cat { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-secondary); }
+.dt-title { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; margin: -6px 40px 0 0; }
+.dt-specs { list-style: none; width: 100%; display: grid; gap: 6px; }
+.dt-specs li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; border-radius: 12px; background: var(--color-light); font-size: .95rem; }
+.dt-specs span { opacity: .7; }
+.dt-price { font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; color: var(--color-primary); }
+.dt-desc { font-size: 1.02rem; }
+.dt-points { list-style: none; display: grid; gap: 6px; }
+.dt-points li { position: relative; padding-left: 26px; }
+.dt-points li::before {
+  content: "✓"; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--color-secondary); color: #fff; font-size: .7rem; font-weight: 800;
+}
+.dt-book { margin-top: 6px; }
+/* Textul din fereastră apare pe rând, după panou */
+.details.open .dt-info > * { animation: word-in .5s var(--ease-out) both; }
+.details.open .dt-info > :nth-child(2) { animation-delay: .08s; }
+.details.open .dt-info > :nth-child(3) { animation-delay: .14s; }
+.details.open .dt-info > :nth-child(4) { animation-delay: .2s; }
+.details.open .dt-info > :nth-child(5) { animation-delay: .26s; }
+.details.open .dt-info > :nth-child(6) { animation-delay: .32s; }
+.details.open .dt-info > :nth-child(7) { animation-delay: .38s; }
+.dt-info > * { opacity: 0; transform: translateY(12px); }
+.details.open .dt-info > * { opacity: 1; transform: none; }
+
+/* Câmpul din formular completat de „Rezervă acum" clipește scurt */
+.form .flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,107,0); } 25%, 60% { box-shadow: 0 0 0 6px rgba(255,107,107,.35); border-color: var(--color-primary); } }
+
 /* ===== Galerie foto (lightbox) ===== */
 .lightbox {
   position: fixed; inset: 0; z-index: 200;
@@ -418,6 +504,10 @@ body.no-scroll { overflow: hidden; }
   .lb-prev { left: calc(50% - 58px); }
   .lb-next { right: calc(50% - 58px); }
   .lb-img { max-height: calc(100vh - 170px); }
+  .details { padding: 0; align-items: end; }
+  .dt-panel { grid-template-columns: 1fr; max-height: 92vh; border-radius: 22px 22px 0 0; }
+  .dt-media { padding: 14px; }
+  .dt-info { padding: 20px 18px 26px; }
 }
 
 /* ===== Respectă setarea „mai puțină mișcare" a utilizatorului ===== */
