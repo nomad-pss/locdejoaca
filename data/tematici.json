@@ -4,10 +4,7 @@
     "tip_mese": "Mese albe rotunde",
     "dimensiuni": "7 × 6 m",
     "inaltime": "4 m",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
+    "pret": "10",
     "descriere": "Un castel gonflabil ca o casă de dulciuri: bastoane de bomboane, acadele și culori pastel. Sala este decorată în aceeași temă, cu baloane și ghirlande.",
     "puncte": [
       "Castel gonflabil tematic Candy House",
@@ -29,10 +26,7 @@
     "tip_mese": "Mese albe rotunde",
     "dimensiuni": "4,5 × 4,5 m",
     "inaltime": "4 m",
-    "capacitate": "",
     "consum": "1,5 kWh",
-    "varsta": "",
-    "pret": "",
     "descriere": "Tobogan gonflabil colorat, cu personaje din desenele animate preferate ale copiilor.",
     "puncte": [
       "Tobogan gonflabil cu personaje din desene animate",
@@ -51,10 +45,7 @@
     "tip_mese": "Mese albe rotunde",
     "dimensiuni": "6 × 4 m",
     "inaltime": "4 m",
-    "capacitate": "",
     "consum": "1,5 kWh",
-    "varsta": "",
-    "pret": "",
     "descriere": "Un cort de circ gonflabil, în dungi roșu cu alb, cu tobogan – petrecerea se mută în arena circului!",
     "puncte": [
       "Cort de circ gonflabil cu tobogan",
@@ -73,10 +64,7 @@
     "tip_mese": "Mese albe rotunde",
     "dimensiuni": "5 × 6 m",
     "inaltime": "4,8 m",
-    "capacitate": "",
     "consum": "1,5 kWh",
-    "varsta": "",
-    "pret": "",
     "descriere": "Pentru micii fotbaliști: o poartă de fotbal gonflabilă uriașă, cu minge și mănuși de portar.",
     "puncte": [
       "Poartă de fotbal gonflabilă",
@@ -93,12 +81,6 @@
   {
     "nume": "Crăciun Expres",
     "tip_mese": "Mese mici din plastic",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Trenulețul gonflabil al lui Moș Crăciun, cu bastoane de bomboane și decor de sărbătoare – ideal pentru petrecerile de iarnă.",
     "puncte": [
       "Tren gonflabil de Crăciun",
@@ -117,12 +99,6 @@
   {
     "nume": "Mega Profi",
     "tip_mese": "Mese mici din plastic",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Un tobogan gonflabil mare și colorat, pentru copiii cărora le place viteza.",
     "puncte": [
       "Tobogan gonflabil mare",
@@ -138,12 +114,6 @@
   {
     "nume": "Piscina Unicorn",
     "tip_mese": "Mese mici din plastic",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Piscină cu bile colorate, cu unicorn și tobogan – preferata celor mici.",
     "puncte": [
       "Piscină cu bile și tobogan",
@@ -163,12 +133,6 @@
   {
     "nume": "Play Station",
     "tip_mese": "Mese mici din plastic",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Castel gonflabil cu ursuleți și turnulețe, plus spațiu de joacă pentru toată gașca.",
     "puncte": [
       "Castel gonflabil de sărit",
@@ -187,12 +151,6 @@
   {
     "nume": "Block Fun",
     "tip_mese": "Mese negre",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Un castel gonflabil construit parcă din cuburi colorate, cu tobogan.",
     "puncte": [
       "Castel gonflabil „din cuburi” cu tobogan",
@@ -208,12 +166,6 @@
   {
     "nume": "Jungla",
     "tip_mese": "Mese negre",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Aventură în junglă: castel gonflabil cu palmieri, girafă, elefant și tobogane.",
     "puncte": [
       "Castel gonflabil cu animale din junglă și tobogane",
@@ -230,12 +182,6 @@
   {
     "nume": "Unicorn Dreamland",
     "tip_mese": "Mese negre",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Lumea unicornilor, în culori pastel: castel gonflabil cu unicorni și decor asortat.",
     "puncte": [
       "Castel gonflabil cu unicorni",
@@ -253,12 +199,6 @@
   {
     "nume": "Corturi",
     "tip_mese": "Mese din paleți",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Căsuțe tip cort, cuburi mari de construit și bile colorate – un loc de joacă de explorat, cu masă de picnic din paleți.",
     "puncte": [
       "Corturi tip teepee pentru copii",
@@ -277,12 +217,6 @@
   {
     "nume": "Crăciun Fericit",
     "tip_mese": "Mese din paleți",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Căsuța gonflabilă a lui Moș Crăciun, cu piscină cu bile și tobogan.",
     "puncte": [
       "Căsuță gonflabilă de Crăciun cu piscină cu bile și tobogan",
@@ -302,12 +236,6 @@
   {
     "nume": "Trambulina Crăciun",
     "tip_mese": "Mese din paleți",
-    "dimensiuni": "",
-    "inaltime": "",
-    "capacitate": "",
-    "consum": "",
-    "varsta": "",
-    "pret": "",
     "descriere": "Trambulină cu plasă de protecție și căsuță gonflabilă de Crăciun cu tobogan.",
     "puncte": [
       "Trambulină cu plasă de protecție",
