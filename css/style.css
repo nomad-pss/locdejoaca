@@ -15,14 +15,15 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+/* overflow-x: clip – elementele care „intră din lateral" nu lățesc pagina pe telefon */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
+.section { overflow-x: clip; }
 
 body {
   font-family: var(--font);
   color: var(--color-dark);
   background: #fff;
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 h1, h2, h3, .logo { font-family: var(--font-title); }
@@ -279,10 +280,41 @@ img { max-width: 100%; display: block; }
 .card:hover { transform: translateY(-8px) rotate(-.6deg); box-shadow: 0 18px 36px rgba(0,0,0,.12); }
 .card h3 { padding: 16px 18px; font-size: 1.2rem; font-weight: 600; transition: color .3s; }
 .card:hover h3 { color: var(--color-primary); }
-.card-img { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; }
-.card .card-img { border-radius: 0; transition: transform .6s var(--ease-out); }
-.card:hover .card-img { transform: scale(1.06); }
-.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-img { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #f3ece2; }
+.card .card-img { border-radius: 0; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+.card:hover .card-img img { transform: scale(1.08); }
+
+/* Cardul întreg e un link care deschide galeria */
+.card-link { display: block; color: inherit; text-decoration: none; height: 100%; }
+.card-link:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: -3px; border-radius: var(--radius); }
+.card h3 { padding-bottom: 4px; }
+.card-meta { padding: 0 18px 16px; font-size: .9rem; opacity: .7; }
+.badge {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(45, 48, 71, .75); color: #fff; font-size: .8rem; font-weight: 700;
+  backdrop-filter: blur(4px);
+  transform: translateY(6px); opacity: .85; transition: transform .3s var(--ease-bounce), opacity .3s;
+}
+.card:hover .badge { transform: none; opacity: 1; }
+
+/* Filtre tematici */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 30px; }
+.filter {
+  font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+  padding: 9px 18px; border-radius: 999px; border: 2px solid #eee; background: #fff; color: var(--color-dark);
+  transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease-bounce);
+}
+.filter:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+.filter.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+/* Card ascuns de filtru: întâi se micșorează, apoi dispare */
+.js .card.reveal.is-hiding { opacity: 0; transform: scale(.85); transition: opacity .25s, transform .25s; }
+.card.is-hidden { display: none; }
+
+/* Poze Spațiu exterior */
+.photo { display: block; box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; }
+.photo:hover img { transform: scale(1.08); }
 
 .placeholder {
   background: repeating-linear-gradient(45deg, #eee, #eee 10px, #f6f6f6 10px, #f6f6f6 20px);
@@ -305,8 +337,39 @@ img { max-width: 100%; display: block; }
 .js .reveal[data-anim="flip"]       { transform: perspective(800px) rotateY(-35deg) translateY(30px); }
 .js .reveal.visible { opacity: 1; transform: none; }
 /* După ce a apărut, cardul revine la tranziția normală de hover */
-.js .card.reveal.visible.done { transition: transform .4s var(--ease-bounce), box-shadow .4s; transition-delay: 0s; }
+.js .card.reveal.visible.done { transition: transform .4s var(--ease-bounce), box-shadow .4s, opacity .3s; transition-delay: 0s; }
 .js .card.reveal.visible.done:hover { transform: translateY(-8px) rotate(-.6deg); }
+
+/* ===== Galerie foto (lightbox) ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  padding: 20px; background: rgba(20, 22, 36, .92);
+  opacity: 0; transition: opacity .3s;
+}
+.lightbox[hidden] { display: none; }
+.lightbox.open { opacity: 1; }
+.lb-figure { margin: 0; display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.lb-img {
+  max-width: 100%; max-height: calc(100vh - 110px); border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  transition: opacity .3s, transform .4s var(--ease-out);
+}
+.lightbox.open .lb-img { animation: lb-in .45s var(--ease-bounce); }
+.lb-img.changing { opacity: 0; transform: scale(.96); }
+@keyframes lb-in { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.lb-caption { color: #fff; font-family: var(--font-title); font-size: 1.15rem; text-align: center; }
+.lb-counter { opacity: .65; font-family: var(--font); font-size: .95rem; margin-left: 8px; }
+.lb-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff; font-size: 2rem; line-height: 1;
+  display: grid; place-items: center;
+  transition: background .25s, transform .3s var(--ease-bounce);
+}
+.lb-btn:hover { background: var(--color-primary); transform: scale(1.1); }
+.lb-close { position: absolute; top: 16px; right: 16px; font-size: 1.8rem; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { visibility: hidden; }
+body.no-scroll { overflow: hidden; }
 
 /* ===== Contact ===== */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -348,6 +411,13 @@ img { max-width: 100%; display: block; }
   .shape-1, .shape-4 { width: 140px; height: 140px; }
   .section { padding: 110px 0 60px; }
   .wave { height: 50px; }
+  .filters { gap: 8px; }
+  .filter { padding: 7px 14px; font-size: .88rem; }
+  .lightbox { grid-template-columns: 1fr; padding: 12px; }
+  .lb-prev, .lb-next { position: absolute; bottom: 18px; width: 46px; height: 46px; }
+  .lb-prev { left: calc(50% - 58px); }
+  .lb-next { right: calc(50% - 58px); }
+  .lb-img { max-height: calc(100vh - 170px); }
 }
 
 /* ===== Respectă setarea „mai puțină mișcare" a utilizatorului ===== */

@@ -93,6 +93,106 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   revealEls.forEach((el) => el.classList.add('visible', 'done'));
 }
 
+// ===== Filtre tematici (după tipul de mese) =====
+const filterBtns = document.querySelectorAll('.filter');
+const themeCards = document.querySelectorAll('#tematici-grid .card');
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+    const f = btn.dataset.filter;
+    themeCards.forEach((card) => {
+      const show = f === 'all' || card.dataset.group === f;
+      if (show) {
+        card.classList.remove('is-hidden');
+        card.offsetWidth; // forțează redesenarea, ca animația de apariție să pornească
+        card.classList.remove('is-hiding');
+        card.classList.add('visible', 'done');
+      } else if (!card.classList.contains('is-hidden')) {
+        card.classList.add('is-hiding');
+        setTimeout(() => { if (card.classList.contains('is-hiding')) card.classList.add('is-hidden'); }, 250);
+      }
+    });
+  });
+});
+
+// ===== Galerie foto (lightbox) =====
+// Un link cu data-gallery="tematici/jungla" data-count="4" deschide images/tematici/jungla/01.jpg ... 04.jpg
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('.lb-img');
+const lbTitle = lb.querySelector('.lb-title');
+const lbCounter = lb.querySelector('.lb-counter');
+let gal = null; // { path, count, title, index }
+let lastFocus = null;
+
+const photoUrl = (path, i) => `images/${path}/${String(i + 1).padStart(2, '0')}.jpg`;
+
+function showPhoto(i, animate = true) {
+  gal.index = (i + gal.count) % gal.count;
+  const url = photoUrl(gal.path, gal.index);
+  const swap = () => {
+    lbImg.src = url;
+    lbImg.alt = `${gal.title} – poza ${gal.index + 1}`;
+    lbCounter.textContent = gal.count > 1 ? `${gal.index + 1} / ${gal.count}` : '';
+  };
+  if (animate && !reduceMotion) {
+    lbImg.classList.add('changing');
+    setTimeout(() => {
+      lbImg.onload = () => lbImg.classList.remove('changing');
+      swap();
+      if (lbImg.complete) lbImg.classList.remove('changing'); // poza era deja în memorie
+    }, 180);
+  } else {
+    swap();
+  }
+  // Încarcă din timp poza următoare
+  if (gal.count > 1) new Image().src = photoUrl(gal.path, (gal.index + 1) % gal.count);
+}
+
+function openGallery(link) {
+  gal = { path: link.dataset.gallery, count: +link.dataset.count || 1, title: link.dataset.title || '', index: 0 };
+  lastFocus = link;
+  lbTitle.textContent = gal.title;
+  lb.classList.toggle('single', gal.count < 2);
+  lb.hidden = false;
+  document.body.classList.add('no-scroll');
+  showPhoto(+link.dataset.start || 0, false);
+  requestAnimationFrame(() => lb.classList.add('open'));
+  lb.querySelector('.lb-close').focus();
+}
+
+function closeGallery() {
+  lb.classList.remove('open');
+  document.body.classList.remove('no-scroll');
+  setTimeout(() => { lb.hidden = true; lbImg.removeAttribute('src'); }, 300);
+  if (lastFocus) lastFocus.focus();
+}
+
+document.querySelectorAll('[data-gallery]').forEach((link) => {
+  link.addEventListener('click', (e) => { e.preventDefault(); openGallery(link); });
+});
+lb.querySelector('.lb-close').addEventListener('click', closeGallery);
+lb.querySelector('.lb-prev').addEventListener('click', () => showPhoto(gal.index - 1));
+lb.querySelector('.lb-next').addEventListener('click', () => showPhoto(gal.index + 1));
+// Clic pe fundalul întunecat închide galeria
+lb.addEventListener('click', (e) => { if (e.target === lb) closeGallery(); });
+// Tastatură: ← → Esc
+document.addEventListener('keydown', (e) => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') closeGallery();
+  if (e.key === 'ArrowLeft') showPhoto(gal.index - 1);
+  if (e.key === 'ArrowRight') showPhoto(gal.index + 1);
+});
+// Telefon: glisare stânga/dreapta
+let touchX = null;
+lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) showPhoto(gal.index + (dx < 0 ? 1 : -1));
+  touchX = null;
+});
+
 // ===== Efecte legate de poziția derulării =====
 const header = document.querySelector('.site-header');
 const progress = document.querySelector('.scroll-progress');

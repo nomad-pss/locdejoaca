@@ -77,11 +77,117 @@
     <section id="tematici" class="section">
       <div class="container">
         <h2 class="reveal" data-anim="fade-up">Tematici petreceri</h2>
-        <p class="lead reveal" data-anim="fade-up">Alege tematica preferată pentru petrecerea copilului tău.</p>
+        <p class="lead reveal" data-anim="fade-up">Alege tematica preferată pentru petrecerea copilului tău. Apasă pe o tematică pentru toate pozele.</p>
+
+        <!-- Filtre după tipul de mese (data-group pe fiecare card) -->
+        <div class="filters reveal" data-anim="fade-up" role="group" aria-label="Filtrează tematicile">
+          <button class="filter active" data-filter="all">Toate</button>
+          <button class="filter" data-filter="alba">Mese albe rotunde</button>
+          <button class="filter" data-filter="plastic">Mese mici din plastic</button>
+          <button class="filter" data-filter="neagra">Mese negre</button>
+          <button class="filter" data-filter="paleti">Mese din paleți</button>
+        </div>
+
+        <!-- Fiecare card deschide galeria: data-gallery = folderul din images/, data-count = numărul de poze (01.jpg ... ) -->
         <div class="grid stagger" id="tematici-grid">
-          <article class="card reveal" data-anim="zoom"><div class="card-img placeholder"></div><h3>Candy House</h3></article>
-          <article class="card reveal" data-anim="zoom"><div class="card-img placeholder"></div><h3>Circul Vesel</h3></article>
-          <article class="card reveal" data-anim="zoom"><div class="card-img placeholder"></div><h3>Unicorn Dreamland</h3></article>
+          <article class="card reveal" data-anim="zoom" data-group="alba">
+            <a class="card-link" href="images/tematici/candy-house/01.jpg" data-gallery="tematici/candy-house" data-count="6" data-title="Candy House">
+              <div class="card-img"><img src="images/tematici/candy-house/cover.jpg" alt="Tematica Candy House" loading="lazy"><span class="badge">6 poze</span></div>
+              <h3>Candy House</h3>
+              <p class="card-meta">7 × 6 m, înălțime 4 m · mese albe rotunde</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="alba">
+            <a class="card-link" href="images/tematici/cartoons/01.jpg" data-gallery="tematici/cartoons" data-count="3" data-title="Cartoons">
+              <div class="card-img"><img src="images/tematici/cartoons/cover.jpg" alt="Tematica Cartoons" loading="lazy"><span class="badge">3 poze</span></div>
+              <h3>Cartoons</h3>
+              <p class="card-meta">4,5 × 4,5 m, înălțime 4 m · mese albe rotunde</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="alba">
+            <a class="card-link" href="images/tematici/circul-vesel/01.jpg" data-gallery="tematici/circul-vesel" data-count="3" data-title="Circul Vesel">
+              <div class="card-img"><img src="images/tematici/circul-vesel/cover.jpg" alt="Tematica Circul Vesel" loading="lazy"><span class="badge">3 poze</span></div>
+              <h3>Circul Vesel</h3>
+              <p class="card-meta">6 × 4 m, înălțime 4 m · mese albe rotunde</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="alba">
+            <a class="card-link" href="images/tematici/goal-party/01.jpg" data-gallery="tematici/goal-party" data-count="3" data-title="Goal Party">
+              <div class="card-img"><img src="images/tematici/goal-party/cover.jpg" alt="Tematica Goal Party" loading="lazy"><span class="badge">3 poze</span></div>
+              <h3>Goal Party</h3>
+              <p class="card-meta">5 × 6 m, înălțime 4,8 m · mese albe rotunde</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="plastic">
+            <a class="card-link" href="images/tematici/craciun-expres/01.jpg" data-gallery="tematici/craciun-expres" data-count="5" data-title="Crăciun Expres">
+              <div class="card-img"><img src="images/tematici/craciun-expres/cover.jpg" alt="Tematica Crăciun Expres" loading="lazy"><span class="badge">5 poze</span></div>
+              <h3>Crăciun Expres</h3>
+              <p class="card-meta">mese mici din plastic</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="plastic">
+            <a class="card-link" href="images/tematici/mega-profi/01.jpg" data-gallery="tematici/mega-profi" data-count="3" data-title="Mega Profi">
+              <div class="card-img"><img src="images/tematici/mega-profi/cover.jpg" alt="Tematica Mega Profi" loading="lazy"><span class="badge">3 poze</span></div>
+              <h3>Mega Profi</h3>
+              <p class="card-meta">mese mici din plastic</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="plastic">
+            <a class="card-link" href="images/tematici/piscina-unicorn/01.jpg" data-gallery="tematici/piscina-unicorn" data-count="6" data-title="Piscina Unicorn">
+              <div class="card-img"><img src="images/tematici/piscina-unicorn/cover.jpg" alt="Tematica Piscina Unicorn" loading="lazy"><span class="badge">6 poze</span></div>
+              <h3>Piscina Unicorn</h3>
+              <p class="card-meta">mese mici din plastic</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="plastic">
+            <a class="card-link" href="images/tematici/play-station/01.jpg" data-gallery="tematici/play-station" data-count="6" data-title="Play Station">
+              <div class="card-img"><img src="images/tematici/play-station/cover.jpg" alt="Tematica Play Station" loading="lazy"><span class="badge">6 poze</span></div>
+              <h3>Play Station</h3>
+              <p class="card-meta">mese mici din plastic</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="neagra">
+            <a class="card-link" href="images/tematici/block-fun/01.jpg" data-gallery="tematici/block-fun" data-count="3" data-title="Block Fun">
+              <div class="card-img"><img src="images/tematici/block-fun/cover.jpg" alt="Tematica Block Fun" loading="lazy"><span class="badge">3 poze</span></div>
+              <h3>Block Fun</h3>
+              <p class="card-meta">mese negre</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="neagra">
+            <a class="card-link" href="images/tematici/jungla/01.jpg" data-gallery="tematici/jungla" data-count="4" data-title="Jungla">
+              <div class="card-img"><img src="images/tematici/jungla/cover.jpg" alt="Tematica Jungla" loading="lazy"><span class="badge">4 poze</span></div>
+              <h3>Jungla</h3>
+              <p class="card-meta">mese negre</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="neagra">
+            <a class="card-link" href="images/tematici/unicorn-dreamland/01.jpg" data-gallery="tematici/unicorn-dreamland" data-count="4" data-title="Unicorn Dreamland">
+              <div class="card-img"><img src="images/tematici/unicorn-dreamland/cover.jpg" alt="Tematica Unicorn Dreamland" loading="lazy"><span class="badge">4 poze</span></div>
+              <h3>Unicorn Dreamland</h3>
+              <p class="card-meta">mese negre</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="paleti">
+            <a class="card-link" href="images/tematici/corturi/01.jpg" data-gallery="tematici/corturi" data-count="5" data-title="Corturi">
+              <div class="card-img"><img src="images/tematici/corturi/cover.jpg" alt="Tematica Corturi" loading="lazy"><span class="badge">5 poze</span></div>
+              <h3>Corturi</h3>
+              <p class="card-meta">mese din paleți</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="paleti">
+            <a class="card-link" href="images/tematici/craciun-fericit/01.jpg" data-gallery="tematici/craciun-fericit" data-count="6" data-title="Crăciun Fericit">
+              <div class="card-img"><img src="images/tematici/craciun-fericit/cover.jpg" alt="Tematica Crăciun Fericit" loading="lazy"><span class="badge">6 poze</span></div>
+              <h3>Crăciun Fericit</h3>
+              <p class="card-meta">mese din paleți</p>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="zoom" data-group="paleti">
+            <a class="card-link" href="images/tematici/trambulina-craciun/01.jpg" data-gallery="tematici/trambulina-craciun" data-count="6" data-title="Trambulina Crăciun">
+              <div class="card-img"><img src="images/tematici/trambulina-craciun/cover.jpg" alt="Tematica Trambulina Crăciun" loading="lazy"><span class="badge">6 poze</span></div>
+              <h3>Trambulina Crăciun</h3>
+              <p class="card-meta">mese din paleți</p>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -95,10 +201,30 @@
         <h2 class="reveal" data-anim="fade-right">Aranjamente mese</h2>
         <p class="lead reveal" data-anim="fade-right">De la picnic pe pernuțe la eveniment festiv.</p>
         <div class="grid stagger" id="mese-grid">
-          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Picnic pe pernuțe</h3></article>
-          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Mini-party</h3></article>
-          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Family &amp; Friends</h3></article>
-          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Gala – Eveniment festiv</h3></article>
+          <article class="card reveal" data-anim="fade-up">
+            <a class="card-link" href="images/mese/picnic-pe-pernute/01.jpg" data-gallery="mese/picnic-pe-pernute" data-count="2" data-title="Picnic pe pernuțe">
+              <div class="card-img"><img src="images/mese/picnic-pe-pernute/cover.jpg" alt="Aranjament Picnic pe pernuțe" loading="lazy"><span class="badge">2 poze</span></div>
+              <h3>Picnic pe pernuțe</h3>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="fade-up">
+            <a class="card-link" href="images/mese/mini-party/01.jpg" data-gallery="mese/mini-party" data-count="5" data-title="Mini-party">
+              <div class="card-img"><img src="images/mese/mini-party/cover.jpg" alt="Aranjament Mini-party" loading="lazy"><span class="badge">5 poze</span></div>
+              <h3>Mini-party</h3>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="fade-up">
+            <a class="card-link" href="images/mese/family-friends/01.jpg" data-gallery="mese/family-friends" data-count="2" data-title="Family &amp; Friends">
+              <div class="card-img"><img src="images/mese/family-friends/cover.jpg" alt="Aranjament Family &amp; Friends" loading="lazy"><span class="badge">2 poze</span></div>
+              <h3>Family &amp; Friends</h3>
+            </a>
+          </article>
+          <article class="card reveal" data-anim="fade-up">
+            <a class="card-link" href="images/mese/gala/01.jpg" data-gallery="mese/gala" data-count="2" data-title="Gala – Eveniment festiv">
+              <div class="card-img"><img src="images/mese/gala/cover.jpg" alt="Aranjament Gala – Eveniment festiv" loading="lazy"><span class="badge">2 poze</span></div>
+              <h3>Gala – Eveniment festiv</h3>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -112,9 +238,10 @@
         <h2 class="reveal" data-anim="fade-left">Spațiu exterior</h2>
         <p class="lead reveal" data-anim="fade-left">Spațiu în aer liber pentru părinți și copii.</p>
         <div class="grid stagger" id="exterior-grid">
-          <div class="card-img placeholder reveal" data-anim="flip"></div>
-          <div class="card-img placeholder reveal" data-anim="flip"></div>
-          <div class="card-img placeholder reveal" data-anim="flip"></div>
+          <a class="photo card-img reveal" data-anim="flip" href="images/exterior/01.jpg" data-gallery="exterior" data-count="4" data-start="0" data-title="Spațiu exterior"><img src="images/exterior/thumb-01.jpg" alt="Foișor cu masă, bănci și grătar" loading="lazy"></a>
+          <a class="photo card-img reveal" data-anim="flip" href="images/exterior/02.jpg" data-gallery="exterior" data-count="4" data-start="1" data-title="Spațiu exterior"><img src="images/exterior/thumb-02.jpg" alt="Masă și bănci lângă grătar, în aer liber" loading="lazy"></a>
+          <a class="photo card-img reveal" data-anim="flip" href="images/exterior/03.jpg" data-gallery="exterior" data-count="4" data-start="2" data-title="Spațiu exterior"><img src="images/exterior/thumb-03.jpg" alt="Foișorul văzut din lateral" loading="lazy"></a>
+          <a class="photo card-img reveal" data-anim="flip" href="images/exterior/04.jpg" data-gallery="exterior" data-count="4" data-start="3" data-title="Spațiu exterior"><img src="images/exterior/thumb-04.jpg" alt="Zona de grătar cu masă și bănci" loading="lazy"></a>
         </div>
       </div>
     </section>
@@ -139,8 +266,19 @@
               <select name="tematica">
                 <option value="">– alege –</option>
                 <option>Candy House</option>
+                <option>Cartoons</option>
                 <option>Circul Vesel</option>
+                <option>Goal Party</option>
+                <option>Crăciun Expres</option>
+                <option>Mega Profi</option>
+                <option>Piscina Unicorn</option>
+                <option>Play Station</option>
+                <option>Block Fun</option>
+                <option>Jungla</option>
                 <option>Unicorn Dreamland</option>
+                <option>Corturi</option>
+                <option>Crăciun Fericit</option>
+                <option>Trambulina Crăciun</option>
               </select>
             </label>
             <label>Mesaj<textarea name="mesaj" rows="4"></textarea></label>
@@ -164,6 +302,17 @@
   </footer>
 
   <a href="#" class="back-to-top" aria-label="Înapoi sus">↑</a>
+
+  <!-- Galerie foto (se deschide la clic pe un card) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie foto" hidden>
+    <button class="lb-btn lb-close" aria-label="Închide">×</button>
+    <button class="lb-btn lb-prev" aria-label="Poza anterioară">‹</button>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="">
+      <figcaption class="lb-caption"><span class="lb-title"></span> <span class="lb-counter"></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" aria-label="Poza următoare">›</button>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
