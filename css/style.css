@@ -8,7 +8,7 @@
   --color-light: #fff6ea;
   --radius: 18px;
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-title: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-title: "Baloo 2", "Nunito", system-ui, sans-serif; /* are toate diacriticele: ă â î ș ț */
   --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
