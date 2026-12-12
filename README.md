@@ -1,18 +1,27 @@
-# Loc de joacă – site de prezentare
+# Kastelul Vesel – site de prezentare
 
-Site static (HTML/CSS/JS), publicat pe GitHub Pages.
+Site static (HTML/CSS/JS, fără build), publicat pe GitHub Pages.
+Conținutul se editează din **Pages CMS** (https://app.pagescms.org), fără cod.
 
 ## Structură
-- `index.html` – pagina principală (tematici, aranjamente mese, grătar, contact)
+- `index.html` – scheletul paginii (secțiunile sunt umplute de JavaScript)
 - `css/style.css` – stiluri
-- `js/main.js` – scripturi (formular, an în footer)
-- `images/` – poze optimizate pentru web (max 1600 px):
-  - `tematici/<tematica>/`, `mese/<aranjament>/` – `01.jpg`, `02.jpg`… + `cover.jpg` (poza de pe card)
-  - `exterior/` – `01.jpg`… + `thumb-01.jpg`… (pozele mici din pagină)
-  - Pe card, `data-gallery` = folderul, `data-count` = câte poze are galeria.
+- `js/main.js` – încarcă fișierele din `data/` și generează cardurile, filtrele,
+  opțiunile din formular, galeria, fereastra „Detalii", trimiterea pe WhatsApp/email
+- `data/` – **conținutul site-ului** (editat din Pages CMS):
+  - `general.json` – textele de sus, titlurile secțiunilor, telefon, WhatsApp, email, adresă, Google Maps
+  - `tematici.json` – lista de tematici (nume, tip mese, dimensiuni, înălțime, descriere, poze…)
+  - `aranjamente.json` – lista de aranjamente de mese
+  - `exterior.json` – textul și pozele pentru spațiul exterior
+- `images/` – toate pozele (cele noi, încărcate din Pages CMS, ajung tot aici)
+- `.pages.yml` – configurația Pages CMS (ce fișiere și câmpuri se pot edita)
+
+O tematică nouă apare automat ca un card, în filtre (după tipul de mese) și în formularul de rezervare.
+Un **tip nou de mese** se adaugă în `.pages.yml`, la `tip_mese` → `values`.
 
 ## Lucru local
-Deschide folderul în VS Code → click dreapta pe `index.html` → **Open with Live Server**.
+Pagina citește `data/*.json` cu `fetch()`, deci trebuie deschisă printr-un server, nu prin dublu-clic:
+VS Code → click dreapta pe `index.html` → **Open with Live Server**.
 
 ## Ramuri
 - `lucru` – aici se lucrează
