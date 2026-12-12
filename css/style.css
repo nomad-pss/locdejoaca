@@ -494,6 +494,24 @@ body.no-scroll { overflow: hidden; }
   outline: none; border-color: var(--color-secondary); box-shadow: 0 0 0 4px rgba(78, 205, 196, .2);
 }
 .form-status { font-weight: 700; }
+.form-status:empty { display: none; }
+.form-status.ok, .form-status.warn { padding: 12px 16px; border-radius: 14px; animation: word-in .4s var(--ease-out) both; }
+.form-status.ok { background: #e3f8ec; color: #136c3a; }
+.form-status.warn { background: #fff3d6; color: #8a5a00; }
+
+/* Butoanele de trimitere: WhatsApp (principal, mare) + Email */
+.send-buttons { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 6px; }
+.send-buttons .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 18px; }
+.send-buttons svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.btn-whatsapp { background: #25d366; box-shadow: 0 6px 18px rgba(37, 211, 102, .4); }
+.btn-whatsapp:hover { box-shadow: 0 10px 24px rgba(37, 211, 102, .5); }
+.btn-email { background: #fff; color: var(--color-dark) !important; border: 2px solid #e6e0d6; box-shadow: none; }
+.btn-email:hover { border-color: var(--color-primary); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+.btn.loading { opacity: .7; pointer-events: none; }
+
+.contact-list { list-style: none; display: grid; gap: 6px; margin-top: 8px; }
+.contact-list a { color: var(--color-primary); font-weight: 700; text-decoration: none; }
+.contact-list a:hover { text-decoration: underline; }
 .form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .idea-hint {
   padding: 12px 16px; border-radius: 14px;
@@ -529,6 +547,7 @@ body.no-scroll { overflow: hidden; }
   .section { padding: 110px 0 60px; }
   .wave { height: 50px; }
   .filters { gap: 8px; }
+  .send-buttons { grid-template-columns: 1fr; }
   .filter { padding: 7px 14px; font-size: .88rem; }
   .lightbox { grid-template-columns: 1fr; padding: 12px; }
   .lb-prev, .lb-next { position: absolute; bottom: 18px; width: 46px; height: 46px; }

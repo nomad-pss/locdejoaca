@@ -22,11 +22,77 @@ document.getElementById('an').textContent = new Date().getFullYear();
 const form = document.getElementById('rezervare-form');
 const status = document.getElementById('form-status');
 
-form.addEventListener('submit', (e) => {
-  if (form.getAttribute('action') === '#') {
-    e.preventDefault();
-    status.textContent = 'Formularul nu este încă conectat (test local).';
+// ===== CONTACT – unde ajung cererile de rezervare =====
+const CONTACT = {
+  whatsapp: '40785755828',           // 0785 755 828, în format internațional, fără + și spații
+  email: 'kastelulvesel@gmail.com',
+};
+
+// Textul cererii, din câmpurile completate (cele goale sunt sărite)
+function buildRequest() {
+  const v = (n) => (form.elements[n].value || '').trim();
+  const dataRo = v('data') ? v('data').split('-').reverse().join('.') : ''; // 2026-12-24 -> 24.12.2026
+  const rows = [
+    ['Nume', v('nume')], ['Telefon', v('telefon')], ['Email', v('email')],
+    ['Data dorită', dataRo], ['Număr copii', v('copii')],
+    ['Tematică', v('tematica')], ['Aranjament mese', v('aranjament')], ['Mesaj', v('mesaj')],
+  ].filter(([, x]) => x);
+  return { rows, name: v('nume') };
+}
+
+function setStatus(text, kind) {
+  status.textContent = text;
+  status.className = `form-status ${kind || ''}`;
+}
+
+function sendWhatsApp() {
+  const { rows } = buildRequest();
+  const text = ['Bună ziua! Aș dori o rezervare la Kastelul Vesel.', '', ...rows.map(([k, x]) => `*${k}:* ${x}`)].join('\n');
+  const url = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+  setStatus('Se deschide WhatsApp cu mesajul completat – apasă „Trimite” în WhatsApp ca să ne ajungă cererea.', 'ok');
+}
+
+async function sendEmail(btn) {
+  const { rows, name } = buildRequest();
+  const data = Object.fromEntries(rows);
+  // Câmpuri speciale FormSubmit: subiect, tabel frumos, fără captcha, răspuns direct către client
+  data._subject = `Rezervare nouă – ${name}`;
+  data._template = 'table';
+  data._captcha = 'false';
+  if (form.elements.email.value) data._replyto = form.elements.email.value;
+
+  btn.disabled = true;
+  btn.classList.add('loading');
+  setStatus('Se trimite cererea…');
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+    setStatus('Mulțumim! Cererea a fost trimisă pe email. Te contactăm în cel mai scurt timp.', 'ok');
+    form.reset();
+    updateIdeaHint();
+  } catch (err) {
+    // Rezervă: deschide aplicația de email a clientului cu mesajul completat
+    const body = ['Bună ziua! Aș dori o rezervare la Kastelul Vesel.', '', ...rows.map(([k, x]) => `${k}: ${x}`)].join('\n');
+    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    setStatus('Nu am putut trimite automat, așa că am deschis aplicația ta de email cu mesajul completat. Poți folosi și WhatsApp.', 'warn');
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
   }
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!form.reportValidity()) return; // Nume și Telefon sunt obligatorii
+  const btn = e.submitter || form.querySelector('[data-send="whatsapp"]');
+  if (btn.dataset.send === 'email') sendEmail(btn);
+  else sendWhatsApp();
 });
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
