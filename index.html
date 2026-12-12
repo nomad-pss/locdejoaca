@@ -17,7 +17,10 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="logo">Loc de joacă</a>
+      <a href="#" class="logo" aria-label="Kastelul Vesel – loc de joacă">
+        <span class="logo-name">Kastelul Vesel</span>
+        <span class="logo-sub">Loc de joacă</span>
+      </a>
       <nav class="nav">
         <a href="#tematici">Tematici</a>
         <a href="#mese">Aranjamente mese</a>
@@ -297,6 +300,7 @@
                 <option>Corturi</option>
                 <option>Crăciun Fericit</option>
                 <option>Trambulina Crăciun</option>
+                <option value="Altă tematică (idee proprie)">✨ Altă tematică – spune-ne ideea ta și găsim împreună soluția</option>
               </select>
             </label>
             <label>Aranjament mese
@@ -306,8 +310,11 @@
                 <option>Mini-party</option>
                 <option>Family &amp; Friends</option>
                 <option>Gala – Eveniment festiv</option>
+                <option value="Alt aranjament (idee proprie)">✨ Alt aranjament – spune-ne ideea ta și găsim împreună soluția</option>
               </select>
             </label>
+            <!-- Apare când e aleasă „Altă tematică" sau „Alt aranjament" -->
+            <p class="idea-hint" id="idea-hint" hidden>💡 Super! Descrie-ne mai jos ce ți-ai imaginat – tema, culorile, personajele preferate – și te contactăm cu o propunere personalizată.</p>
             <label>Mesaj<textarea name="mesaj" rows="4"></textarea></label>
             <button type="submit" class="btn">Trimite cererea</button>
             <p class="form-status" id="form-status"></p>

@@ -54,9 +54,20 @@ img { max-width: 100%; display: block; }
   padding: 18px 0; transition: padding .3s var(--ease-out);
 }
 .site-header.scrolled .header-inner { padding: 10px 0; }
+/* Logo: KASTELUL VESEL + „Loc de joacă" mic, centrat dedesubt */
 .logo {
-  font-weight: 700; font-size: 1.5rem; color: var(--color-primary); text-decoration: none;
+  display: inline-flex; flex-direction: column; align-items: center; line-height: 1;
+  font-size: 1.5rem; color: var(--color-primary); text-decoration: none;
   transition: font-size .3s var(--ease-out);
+}
+.logo-name { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+/* „Loc de joacă" are aceeași lățime ca KASTELUL VESEL: letter-spacing e potrivit exact de main.js
+   (valoarea de aici e doar punctul de pornire). margin-right anulează spațiul de după ultima literă. */
+.logo-sub {
+  --ls: .43em;
+  margin-top: 2px; margin-right: calc(-1 * var(--ls));
+  font-weight: 600; font-size: .8em; letter-spacing: var(--ls);
+  color: var(--color-dark); opacity: .75;
 }
 .site-header.scrolled .logo { font-size: 1.3rem; }
 .nav { display: flex; gap: 22px; align-items: center; }
@@ -483,6 +494,12 @@ body.no-scroll { overflow: hidden; }
   outline: none; border-color: var(--color-secondary); box-shadow: 0 0 0 4px rgba(78, 205, 196, .2);
 }
 .form-status { font-weight: 700; }
+.form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.idea-hint {
+  padding: 12px 16px; border-radius: 14px;
+  background: #e3f8f6; border-left: 4px solid var(--color-secondary);
+  font-size: .95rem; animation: word-in .45s var(--ease-out) both;
+}
 .map { min-height: 300px; border-radius: var(--radius); margin-top: 16px; }
 
 /* ===== Footer ===== */

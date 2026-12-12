@@ -1,6 +1,20 @@
 // Marcăm că JavaScript rulează: animațiile .reveal pornesc doar atunci (fără JS, totul e vizibil).
 document.documentElement.classList.add('js');
 
+// Logo: întinde „Loc de joacă" exact pe lățimea lui „KASTELUL VESEL"
+function fitLogo() {
+  const name = document.querySelector('.logo-name');
+  const sub = document.querySelector('.logo-sub');
+  if (!name || !sub) return;
+  sub.style.setProperty('--ls', '0px');
+  const fontPx = parseFloat(getComputedStyle(sub).fontSize);
+  const gaps = sub.textContent.trim().length - 1;
+  const extra = name.getBoundingClientRect().width - sub.getBoundingClientRect().width;
+  sub.style.setProperty('--ls', `${Math.max(0, extra / gaps / fontPx)}em`);
+}
+fitLogo();
+if (document.fonts) document.fonts.ready.then(fitLogo);
+
 // Anul curent în footer
 document.getElementById('an').textContent = new Date().getFullYear();
 
@@ -16,6 +30,17 @@ form.addEventListener('submit', (e) => {
 });
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// „Altă tematică / Alt aranjament": arată un mesaj care invită la descrierea ideii
+const ideaHint = document.getElementById('idea-hint');
+const mesaj = form.elements.mesaj;
+function updateIdeaHint() {
+  const custom = ['tematica', 'aranjament'].some((n) => form.elements[n].value.includes('idee proprie'));
+  ideaHint.hidden = !custom;
+  mesaj.placeholder = custom ? 'Ex.: o petrecere cu dinozauri, în verde și portocaliu, pentru 15 copii…' : '';
+}
+form.elements.tematica.addEventListener('change', updateIdeaHint);
+form.elements.aranjament.addEventListener('change', updateIdeaHint);
 
 // ===== Fluturi care zboară peste poza de sus =====
 // Fiecare fluture: culori (c1 = interior, c2 = margine), traseu, durată,
