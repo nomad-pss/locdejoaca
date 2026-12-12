@@ -57,7 +57,7 @@ content:
       - name: pret
         label: Preț
         type: string
-        description: 'Ex.: 999 lei. Lasă gol ca să nu apară prețul.'
+        description: 'Scrie doar suma (ex. 999) și pe site apare „Preț 999 lei”; sau un text întreg (ex. de la 999 lei / 3 ore). Lasă gol ca să nu apară prețul.'
       - name: descriere
         label: Descriere
         type: text
@@ -91,7 +91,7 @@ content:
       - name: pret
         label: Preț
         type: string
-        description: Lasă gol ca să nu apară prețul.
+        description: 'Scrie doar suma (ex. 999) și pe site apare „Preț 999 lei”; sau un text întreg (ex. de la 999 lei). Lasă gol ca să nu apară prețul.'
       - name: descriere
         label: Descriere
         type: text

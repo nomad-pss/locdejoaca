@@ -33,6 +33,13 @@ const intlPhone = (s) => {
   if (d.startsWith('0')) return `40${d.slice(1)}`;
   return d;
 };
+// Prețul: o sumă simplă primește „lei" (10 -> 10 lei; 1500 -> 1.500 lei); un text („de la 999 lei / 3 ore") rămâne cum e scris
+const formatPrice = (s) => {
+  const v = String(s || '').trim();
+  if (!/^\d+([.,]\d+)?$/.test(v)) return v;
+  const [int, dec] = v.split(/[.,]/);
+  return `${int.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${dec ? ',' + dec : ''} lei`;
+};
 const setText = (sel, text) => { const el = $(sel); if (el && text) el.textContent = text; };
 
 // Logo: întinde „Loc de joacă" exact pe lățimea lui „KASTELUL VESEL"
@@ -337,7 +344,7 @@ function openDetails(card, focusBack) {
   specsEl.innerHTML = p.specs.map(([k, v]) => `<li><span>${k}</span><strong>${esc(v)}</strong></li>`).join('');
   specsEl.hidden = !p.specs.length;
   const priceEl = dt.querySelector('.dt-price');
-  priceEl.textContent = p.pret;
+  priceEl.innerHTML = p.pret ? `<span class="dt-price-label">Preț</span>${esc(formatPrice(p.pret))}` : '';
   priceEl.hidden = !p.pret;
   const descEl = dt.querySelector('.dt-desc');
   descEl.textContent = p.descriere;
