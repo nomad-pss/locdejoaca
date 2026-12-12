@@ -432,6 +432,33 @@ if (deepLink) {
   if (link) openDetails(link.closest('.card'), link);
 }
 
+// ===== Rândul de categorii din meniu (telefon): derulare stânga-dreapta =====
+const navRow = document.querySelector('.nav-links');
+function updateNavFade() {
+  const max = navRow.scrollWidth - navRow.clientWidth;
+  navRow.classList.toggle('can-left', navRow.scrollLeft > 2);
+  navRow.classList.toggle('can-right', navRow.scrollLeft < max - 2);
+}
+navRow.addEventListener('scroll', updateNavFade, { passive: true });
+window.addEventListener('resize', updateNavFade);
+updateNavFade();
+// La deschiderea paginii: un mic „ghiont" stânga-dreapta, ca să se vadă că rândul se derulează
+if (navRow.classList.contains('can-right') && !reduceMotion) {
+  setTimeout(() => {
+    if (navRow.scrollLeft > 2) return; // utilizatorul a derulat deja
+    navRow.scrollTo({ left: 60, behavior: 'smooth' });
+    setTimeout(() => navRow.scrollTo({ left: 0, behavior: 'smooth' }), 650);
+  }, 1200);
+}
+// Aduce în vizor butonul secțiunii curente (doar în rând, fără să miște pagina)
+function revealNavLink(a) {
+  if (navRow.scrollWidth <= navRow.clientWidth) return;
+  const left = a.offsetLeft - navRow.offsetLeft;
+  if (left < navRow.scrollLeft || left + a.offsetWidth > navRow.scrollLeft + navRow.clientWidth) {
+    navRow.scrollTo({ left: left - 24, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+}
+
 // ===== Efecte legate de poziția derulării =====
 const header = document.querySelector('.site-header');
 const progress = document.querySelector('.scroll-progress');
@@ -468,7 +495,9 @@ function onScroll() {
   sections.forEach((sec, i) => {
     if (!sec) return;
     const inside = mid >= sec.offsetTop && mid < sec.offsetTop + sec.offsetHeight;
+    const wasActive = navLinks[i].classList.contains('active');
     navLinks[i].classList.toggle('active', inside);
+    if (inside && !wasActive) revealNavLink(navLinks[i]);
   });
 
   ticking = false;

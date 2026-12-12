@@ -70,7 +70,8 @@ img { max-width: 100%; display: block; }
   color: var(--color-dark); opacity: .75;
 }
 .site-header.scrolled .logo { font-size: 1.3rem; }
-.nav { display: flex; gap: 22px; align-items: center; }
+.nav, .nav-links { display: flex; gap: 22px; align-items: center; }
+.lbl-short { display: none; } /* etichete scurte, doar pe telefon */
 .nav a:not(.btn) {
   position: relative; color: var(--color-dark); text-decoration: none; font-weight: 600;
 }
@@ -538,7 +539,36 @@ body.no-scroll { overflow: hidden; }
 
 /* ===== Mobil ===== */
 @media (max-width: 760px) {
-  .nav a:not(.btn) { display: none; }
+  /* Meniu pe telefon: rândul 1 = logo + Rezervă, rândul 2 = linkurile ca butoane mici.
+     Tot antetul rămâne fixat sus la derulare (position: sticky). */
+  html { scroll-padding-top: 130px; }
+  .header-inner { flex-wrap: wrap; row-gap: 10px; padding: 12px 0 10px; }
+  .site-header.scrolled .header-inner { padding: 8px 0 8px; row-gap: 8px; }
+  .nav { display: contents; }
+  /* Rândul de categorii: dacă nu încap, se derulează stânga-dreapta cu degetul.
+     Marginile se estompează (can-left / can-right, puse de main.js) ca semn că mai sunt butoane. */
+  .nav-links {
+    order: 3; flex: 1 0 100%; gap: 8px; justify-content: space-between;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+    --fade: 34px;
+  }
+  .nav-links.can-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); }
+  .nav-links.can-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade)); mask-image: linear-gradient(to right, transparent, #000 var(--fade)); }
+  .nav-links.can-left.can-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+  .nav-links a { scroll-snap-align: start; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a:not(.btn) {
+    flex: 1 0 auto; text-align: center; white-space: nowrap;
+    padding: 7px 12px; border-radius: 999px; font-size: .88rem;
+    background: var(--color-light); border: 2px solid transparent;
+    transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease-bounce);
+  }
+  .nav-links a:not(.btn)::after { display: none; }
+  .nav-links a:not(.btn):active { transform: scale(.95); }
+  .nav-links a.active { background: var(--color-primary); color: #fff; }
+  .lbl-full { display: none; }
+  .lbl-short { display: inline; }
   .contact-grid { grid-template-columns: 1fr; }
   .hero { padding: 16px 0 120px; }
   .hero-banner { border-radius: 18px; }
