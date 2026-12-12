@@ -4,10 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Loc de joacă – petreceri pentru copii</title>
-  <meta name="description" content="Loc de joacă și petreceri tematice pentru copii: tematici, aranjamente de mese, zonă de grătar.">
+  <meta name="description" content="Loc de joacă și petreceri tematice pentru copii: tematici, aranjamente de mese, spațiu exterior.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <!-- Bară de progres la derulare -->
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -15,7 +21,7 @@
       <nav class="nav">
         <a href="#tematici">Tematici</a>
         <a href="#mese">Aranjamente mese</a>
-        <a href="#gratar">Grătar</a>
+        <a href="#exterior">Spațiu exterior</a>
         <a href="#contact" class="btn btn-small">Rezervă</a>
       </nav>
     </div>
@@ -24,58 +30,102 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="container">
-        <h1>Petreceri de neuitat pentru copii</h1>
-        <p>Tematici gonflabile, aranjamente de mese și zonă de grătar – totul într-un singur loc.</p>
-        <a href="#contact" class="btn">Cere o rezervare</a>
+      <!-- Forme decorative care plutesc și se mișcă la derulare (parallax) -->
+      <div class="hero-shapes" aria-hidden="true">
+        <span class="shape shape-1" data-speed="0.25"></span>
+        <span class="shape shape-2" data-speed="-0.15"></span>
+        <span class="shape shape-3" data-speed="0.4"></span>
+        <span class="shape shape-4" data-speed="-0.3"></span>
+        <span class="shape shape-5" data-speed="0.2"></span>
+        <span class="balloon balloon-1" data-speed="0.5"></span>
+        <span class="balloon balloon-2" data-speed="0.35"></span>
+        <span class="balloon balloon-3" data-speed="0.6"></span>
       </div>
+      <!-- Poza de profil: apare cu zoom, apoi se mișcă lent (efect Ken Burns) -->
+      <div class="hero-banner">
+        <div class="hero-banner-inner" data-speed="0.12">
+          <img src="images/profil-loc-de-joaca.jpg" width="1280" height="787"
+               alt="Kastelul Vesel – castel cu curcubeu și grădină cu flori. Atenție! Începe joaca…">
+          <!-- Sclipiri care licăresc peste poză -->
+          <span class="sparkle" style="top:14%;left:30%"></span>
+          <span class="sparkle" style="top:22%;left:72%;animation-delay:.8s"></span>
+          <span class="sparkle" style="top:46%;left:18%;animation-delay:1.6s"></span>
+          <span class="sparkle" style="top:38%;left:84%;animation-delay:.4s"></span>
+          <span class="sparkle" style="top:60%;left:50%;animation-delay:2.1s"></span>
+          <span class="sparkle" style="top:8%;left:52%;animation-delay:1.2s"></span>
+        </div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-card">
+          <h1 class="hero-title">
+            <span class="word">Petreceri</span>
+            <span class="word">de</span>
+            <span class="word">neuitat</span>
+            <span class="word">pentru</span>
+            <span class="word accent">copii</span>
+          </h1>
+          <p class="hero-sub">Tematici gonflabile, aranjamente de mese și spațiu exterior – totul într-un singur loc.</p>
+          <a href="#contact" class="btn btn-pulse hero-cta">Cere o rezervare</a>
+        </div>
+      </div>
+      <svg class="wave wave-bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,100 L0,100 Z"></path>
+      </svg>
     </section>
 
     <!-- TEMATICI -->
     <section id="tematici" class="section">
       <div class="container">
-        <h2>Tematici petreceri</h2>
-        <p class="lead">Alege tematica preferată pentru petrecerea copilului tău.</p>
-        <div class="grid" id="tematici-grid">
-          <!-- Cardurile se adaugă la pasul următor, cu pozele tale -->
-          <article class="card"><div class="card-img placeholder"></div><h3>Candy House</h3></article>
-          <article class="card"><div class="card-img placeholder"></div><h3>Circul Vesel</h3></article>
-          <article class="card"><div class="card-img placeholder"></div><h3>Unicorn Dreamland</h3></article>
+        <h2 class="reveal" data-anim="fade-up">Tematici petreceri</h2>
+        <p class="lead reveal" data-anim="fade-up">Alege tematica preferată pentru petrecerea copilului tău.</p>
+        <div class="grid stagger" id="tematici-grid">
+          <article class="card reveal" data-anim="zoom"><div class="card-img placeholder"></div><h3>Candy House</h3></article>
+          <article class="card reveal" data-anim="zoom"><div class="card-img placeholder"></div><h3>Circul Vesel</h3></article>
+          <article class="card reveal" data-anim="zoom"><div class="card-img placeholder"></div><h3>Unicorn Dreamland</h3></article>
         </div>
       </div>
     </section>
 
     <!-- ARANJAMENTE MESE -->
     <section id="mese" class="section section-alt">
+      <svg class="wave wave-top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 C300,0 600,100 900,50 C1140,10 1300,60 1440,40 L1440,0 L0,0 Z"></path>
+      </svg>
       <div class="container">
-        <h2>Aranjamente mese</h2>
-        <p class="lead">De la picnic pe pernuțe la eveniment festiv.</p>
-        <div class="grid" id="mese-grid">
-          <article class="card"><div class="card-img placeholder"></div><h3>Picnic pe pernuțe</h3></article>
-          <article class="card"><div class="card-img placeholder"></div><h3>Mini-party</h3></article>
-          <article class="card"><div class="card-img placeholder"></div><h3>Family &amp; Friends</h3></article>
-          <article class="card"><div class="card-img placeholder"></div><h3>Gala – Eveniment festiv</h3></article>
+        <h2 class="reveal" data-anim="fade-right">Aranjamente mese</h2>
+        <p class="lead reveal" data-anim="fade-right">De la picnic pe pernuțe la eveniment festiv.</p>
+        <div class="grid stagger" id="mese-grid">
+          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Picnic pe pernuțe</h3></article>
+          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Mini-party</h3></article>
+          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Family &amp; Friends</h3></article>
+          <article class="card reveal" data-anim="fade-up"><div class="card-img placeholder"></div><h3>Gala – Eveniment festiv</h3></article>
         </div>
       </div>
     </section>
 
-    <!-- GRATAR -->
-    <section id="gratar" class="section">
+    <!-- SPATIU EXTERIOR -->
+    <section id="exterior" class="section">
+      <svg class="wave wave-top wave-light" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C360,90 720,10 1080,60 C1260,85 1360,50 1440,40 L1440,0 L0,0 Z"></path>
+      </svg>
       <div class="container">
-        <h2>Zona de grătar și exterior</h2>
-        <p class="lead">Spațiu în aer liber pentru părinți și copii.</p>
-        <div class="grid" id="gratar-grid">
-          <div class="card-img placeholder"></div>
-          <div class="card-img placeholder"></div>
-          <div class="card-img placeholder"></div>
+        <h2 class="reveal" data-anim="fade-left">Spațiu exterior</h2>
+        <p class="lead reveal" data-anim="fade-left">Spațiu în aer liber pentru părinți și copii.</p>
+        <div class="grid stagger" id="exterior-grid">
+          <div class="card-img placeholder reveal" data-anim="flip"></div>
+          <div class="card-img placeholder reveal" data-anim="flip"></div>
+          <div class="card-img placeholder reveal" data-anim="flip"></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT + FORMULAR -->
     <section id="contact" class="section section-alt">
+      <svg class="wave wave-top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,50 C240,0 480,90 720,50 C960,10 1200,80 1440,30 L1440,0 L0,0 Z"></path>
+      </svg>
       <div class="container contact-grid">
-        <div>
+        <div class="reveal" data-anim="fade-right">
           <h2>Cere o rezervare</h2>
           <p class="lead">Completează formularul și te contactăm noi.</p>
           <!-- Formularul se leagă de un serviciu de email la un pas ulterior -->
@@ -98,7 +148,7 @@
             <p class="form-status" id="form-status"></p>
           </form>
         </div>
-        <div>
+        <div class="reveal" data-anim="fade-left">
           <h3>Ne găsești aici</h3>
           <p>Adresă: <em>de completat</em><br>Telefon: <em>de completat</em></p>
           <div class="map placeholder">Hartă Google Maps (de adăugat)</div>
@@ -112,6 +162,8 @@
       <p>&copy; <span id="an"></span> Loc de joacă. Toate drepturile rezervate.</p>
     </div>
   </footer>
+
+  <a href="#" class="back-to-top" aria-label="Înapoi sus">↑</a>
 
   <script src="js/main.js"></script>
 </body>

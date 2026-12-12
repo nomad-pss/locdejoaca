@@ -1,3 +1,6 @@
+// Marcăm că JavaScript rulează: animațiile .reveal pornesc doar atunci (fără JS, totul e vizibil).
+document.documentElement.classList.add('js');
+
 // Anul curent în footer
 document.getElementById('an').textContent = new Date().getFullYear();
 
@@ -11,3 +14,132 @@ form.addEventListener('submit', (e) => {
     status.textContent = 'Formularul nu este încă conectat (test local).';
   }
 });
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== Fluturi care zboară peste poza de sus =====
+// Fiecare fluture: culori (c1 = interior, c2 = margine), traseu, durată,
+// mărime (în % din lățimea pozei, ca să arate la fel pe orice ecran), viteza aripilor.
+const butterflies = [
+  { c1: '#ffc93c', c2: '#ff7a00', path: 'fly-1', dur: 22, size: 6.2, flap: 0.2 },
+  { c1: '#ffe14d', c2: '#ffa600', path: 'fly-2', dur: 18, size: 5, flap: 0.18, delay: -6 },
+  { c1: '#7fdcff', c2: '#1e6bff', path: 'fly-3', dur: 24, size: 5.6, flap: 0.22, delay: -10 },
+  { c1: '#ff8be6', c2: '#b44cff', path: 'fly-5', dur: 26, size: 7.5, flap: 0.26, delay: -4, glow: true },
+  { c1: '#ffb347', c2: '#e85d04', path: 'fly-4', dur: 20, size: 4.6, flap: 0.17, delay: -14 },
+  { c1: '#9be7ff', c2: '#3a86ff', path: 'fly-6', dur: 16, size: 4, flap: 0.16, delay: -3 },
+];
+
+function butterflySVG(b, i) {
+  const g = `bfg${i}`;
+  return `
+  <svg viewBox="0 0 100 80" aria-hidden="true">
+    <defs>
+      <radialGradient id="${g}" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".9"/>
+        <stop offset="35%" stop-color="${b.c1}"/>
+        <stop offset="100%" stop-color="${b.c2}"/>
+      </radialGradient>
+    </defs>
+    <g class="wing wing-l">
+      <path d="M50,38 C40,8 8,-2 5,18 C2,34 24,42 50,40 Z" fill="url(#${g})" stroke="#2d1b00" stroke-width="2"/>
+      <path d="M50,42 C30,44 12,58 21,70 C30,80 46,62 50,46 Z" fill="url(#${g})" stroke="#2d1b00" stroke-width="2"/>
+      <circle cx="20" cy="18" r="4" fill="#fff" opacity=".8"/>
+    </g>
+    <g class="wing wing-r">
+      <path d="M50,38 C60,8 92,-2 95,18 C98,34 76,42 50,40 Z" fill="url(#${g})" stroke="#2d1b00" stroke-width="2"/>
+      <path d="M50,42 C70,44 88,58 79,70 C70,80 54,62 50,46 Z" fill="url(#${g})" stroke="#2d1b00" stroke-width="2"/>
+      <circle cx="80" cy="18" r="4" fill="#fff" opacity=".8"/>
+    </g>
+    <ellipse cx="50" cy="42" rx="3.2" ry="15" fill="#2d1b00"/>
+    <path d="M49,28 C46,18 42,14 38,12 M51,28 C54,18 58,14 62,12" stroke="#2d1b00" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+const bannerInner = document.querySelector('.hero-banner-inner');
+if (bannerInner && !reduceMotion) {
+  butterflies.forEach((b, i) => {
+    const el = document.createElement('span');
+    el.className = 'butterfly' + (b.glow ? ' glow' : '');
+    el.style.cssText = `--path:${b.path};--dur:${b.dur}s;--size:${b.size}%;--flap:${b.flap}s;--delay:${b.delay || 0}s`;
+    el.innerHTML = `<span class="bf-bob" style="animation-delay:${-i * 0.4}s">${butterflySVG(b, i)}</span>`;
+    bannerInner.appendChild(el);
+  });
+}
+
+// ===== Apariție la derulare (reveal) =====
+// Elementele din același .stagger apar pe rând, cu o mică întârziere între ele.
+document.querySelectorAll('.stagger').forEach((group) => {
+  group.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.setProperty('--delay', `${i * 0.12}s`);
+  });
+});
+
+const revealEls = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('visible');
+      // După animație, cardurile revin la tranziția rapidă de hover
+      el.addEventListener('transitionend', () => el.classList.add('done'), { once: true });
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible', 'done'));
+}
+
+// ===== Efecte legate de poziția derulării =====
+const header = document.querySelector('.site-header');
+const progress = document.querySelector('.scroll-progress');
+const backToTop = document.querySelector('.back-to-top');
+const hero = document.querySelector('.hero');
+const parallaxEls = document.querySelectorAll('[data-speed]');
+const navLinks = document.querySelectorAll('.nav a[href^="#"]:not(.btn)');
+const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
+
+let ticking = false;
+
+function onScroll() {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+
+  // Bara de progres
+  progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+
+  // Header mai compact după primii pixeli
+  header.classList.toggle('scrolled', y > 30);
+
+  // Butonul „înapoi sus"
+  backToTop.classList.toggle('show', y > window.innerHeight * 0.8);
+
+  // Parallax pe formele din hero (doar cât hero-ul e pe ecran)
+  if (!reduceMotion && y < hero.offsetHeight) {
+    parallaxEls.forEach((el) => {
+      el.style.transform = `translate3d(0, ${y * parseFloat(el.dataset.speed)}px, 0)`;
+    });
+  }
+
+  // Linkul din meniu al secțiunii curente
+  const mid = y + window.innerHeight / 3;
+  sections.forEach((sec, i) => {
+    if (!sec) return;
+    const inside = mid >= sec.offsetTop && mid < sec.offsetTop + sec.offsetHeight;
+    navLinks[i].classList.toggle('active', inside);
+  });
+
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(onScroll);
+    ticking = true;
+  }
+}, { passive: true });
+
+onScroll();

@@ -12,3 +12,6 @@ Desktop.ini
 *.mp4
 *.mov
 originale/
+
+# Setări locale Claude (server de previzualizare)
+.claude/
