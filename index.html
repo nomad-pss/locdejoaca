@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loc de joacă – petreceri pentru copii</title>
+  <meta name="description" content="Loc de joacă și petreceri tematice pentru copii: tematici, aranjamente de mese, zonă de grătar.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Loc de joacă</a>
+      <nav class="nav">
+        <a href="#tematici">Tematici</a>
+        <a href="#mese">Aranjamente mese</a>
+        <a href="#gratar">Grătar</a>
+        <a href="#contact" class="btn btn-small">Rezervă</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1>Petreceri de neuitat pentru copii</h1>
+        <p>Tematici gonflabile, aranjamente de mese și zonă de grătar – totul într-un singur loc.</p>
+        <a href="#contact" class="btn">Cere o rezervare</a>
+      </div>
+    </section>
+
+    <!-- TEMATICI -->
+    <section id="tematici" class="section">
+      <div class="container">
+        <h2>Tematici petreceri</h2>
+        <p class="lead">Alege tematica preferată pentru petrecerea copilului tău.</p>
+        <div class="grid" id="tematici-grid">
+          <!-- Cardurile se adaugă la pasul următor, cu pozele tale -->
+          <article class="card"><div class="card-img placeholder"></div><h3>Candy House</h3></article>
+          <article class="card"><div class="card-img placeholder"></div><h3>Circul Vesel</h3></article>
+          <article class="card"><div class="card-img placeholder"></div><h3>Unicorn Dreamland</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARANJAMENTE MESE -->
+    <section id="mese" class="section section-alt">
+      <div class="container">
+        <h2>Aranjamente mese</h2>
+        <p class="lead">De la picnic pe pernuțe la eveniment festiv.</p>
+        <div class="grid" id="mese-grid">
+          <article class="card"><div class="card-img placeholder"></div><h3>Picnic pe pernuțe</h3></article>
+          <article class="card"><div class="card-img placeholder"></div><h3>Mini-party</h3></article>
+          <article class="card"><div class="card-img placeholder"></div><h3>Family &amp; Friends</h3></article>
+          <article class="card"><div class="card-img placeholder"></div><h3>Gala – Eveniment festiv</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRATAR -->
+    <section id="gratar" class="section">
+      <div class="container">
+        <h2>Zona de grătar și exterior</h2>
+        <p class="lead">Spațiu în aer liber pentru părinți și copii.</p>
+        <div class="grid" id="gratar-grid">
+          <div class="card-img placeholder"></div>
+          <div class="card-img placeholder"></div>
+          <div class="card-img placeholder"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + FORMULAR -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div>
+          <h2>Cere o rezervare</h2>
+          <p class="lead">Completează formularul și te contactăm noi.</p>
+          <!-- Formularul se leagă de un serviciu de email la un pas ulterior -->
+          <form id="rezervare-form" class="form" action="#" method="POST">
+            <label>Nume<input type="text" name="nume" required></label>
+            <label>Telefon<input type="tel" name="telefon" required></label>
+            <label>Email<input type="email" name="email"></label>
+            <label>Data dorită<input type="date" name="data"></label>
+            <label>Număr copii<input type="number" name="copii" min="1"></label>
+            <label>Tematică
+              <select name="tematica">
+                <option value="">– alege –</option>
+                <option>Candy House</option>
+                <option>Circul Vesel</option>
+                <option>Unicorn Dreamland</option>
+              </select>
+            </label>
+            <label>Mesaj<textarea name="mesaj" rows="4"></textarea></label>
+            <button type="submit" class="btn">Trimite cererea</button>
+            <p class="form-status" id="form-status"></p>
+          </form>
+        </div>
+        <div>
+          <h3>Ne găsești aici</h3>
+          <p>Adresă: <em>de completat</em><br>Telefon: <em>de completat</em></p>
+          <div class="map placeholder">Hartă Google Maps (de adăugat)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="an"></span> Loc de joacă. Toate drepturile rezervate.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

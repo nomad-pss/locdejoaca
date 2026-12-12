@@ -1,0 +1,14 @@
+# Fișiere de sistem
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Setări locale editor
+.vscode/
+
+# Fișiere mari / sursă – NU se urcă pe GitHub
+*.zip
+*.rar
+*.mp4
+*.mov
+originale/
