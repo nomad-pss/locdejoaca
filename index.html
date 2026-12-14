@@ -23,7 +23,10 @@
       </a>
       <nav class="nav" aria-label="Meniu">
         <!-- Pe telefon, linkurile trec pe un al doilea rând, sub logo -->
-        <div class="nav-links"><!-- Linkurile către categorii sunt generate din continut/ --></div>
+        <div class="nav-links">
+          <a href="#tematici">Tematici</a>
+          <a href="#mese">Aranjamente<span class="lbl-full"> mese</span></a>
+          <a href="#exterior"><span class="lbl-full">Spațiu exterior</span><span class="lbl-short">Exterior</span></a>        </div>
         <a href="#contact" class="btn btn-small">Rezervă</a>
       </nav>
     </div>
@@ -46,7 +49,7 @@
       <!-- Poza de profil: apare cu zoom, apoi se mișcă lent (efect Ken Burns) -->
       <div class="hero-banner">
         <div class="hero-banner-inner" data-speed="0.12">
-          <img id="hero-img" src="gen/img/general/poza-principala.webp" width="1280" height="787"
+          <img id="hero-img" src="images/profil-loc-de-joaca.jpg" width="1280" height="787"
                alt="Kastelul Vesel – castel cu curcubeu și grădină cu flori. Atenție! Începe joaca…">
           <!-- Sclipiri care licăresc peste poză -->
           <span class="sparkle" style="top:14%;left:30%"></span>
@@ -75,8 +78,49 @@
       </svg>
     </section>
 
-    <!-- SECȚIUNILE CU CONȚINUT (categoriile din continut/) – generate de js/main.js din gen/continut.json -->
-    <div id="sectiuni"></div>
+    <!-- TEMATICI -->
+    <section id="tematici" class="section">
+      <div class="container">
+        <h2 class="reveal" data-anim="fade-up" id="tematici-titlu">Tematici petreceri</h2>
+        <p class="lead reveal" data-anim="fade-up" id="tematici-text">Alege tematica preferată pentru petrecerea copilului tău. Apasă pe o tematică pentru toate pozele.</p>
+
+        <!-- Filtre după tipul de mese -->
+        <div class="filters reveal" data-anim="fade-up" role="group" aria-label="Filtrează tematicile">
+          <button class="filter active" data-filter="all">Toate</button>
+          <!-- Butoanele pentru fiecare tip de mese sunt generate din data/tematici.json -->
+        </div>
+
+        <!-- Fiecare card deschide fereastra Detalii cu toate pozele -->
+        <div class="grid stagger" id="tematici-grid"><!-- Cardurile sunt generate de js/main.js din data/tematici.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ARANJAMENTE MESE -->
+    <section id="mese" class="section section-alt">
+      <svg class="wave wave-top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 C300,0 600,100 900,50 C1140,10 1300,60 1440,40 L1440,0 L0,0 Z"></path>
+      </svg>
+      <div class="container">
+        <h2 class="reveal" data-anim="fade-right" id="mese-titlu">Aranjamente mese</h2>
+        <p class="lead reveal" data-anim="fade-right" id="mese-text">De la picnic pe pernuțe la eveniment festiv.</p>
+        <div class="grid stagger" id="mese-grid"><!-- Generat din data/aranjamente.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SPATIU EXTERIOR -->
+    <section id="exterior" class="section">
+      <svg class="wave wave-top wave-light" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C360,90 720,10 1080,60 C1260,85 1360,50 1440,40 L1440,0 L0,0 Z"></path>
+      </svg>
+      <div class="container">
+        <h2 class="reveal" data-anim="fade-left" id="exterior-titlu">Spațiu exterior</h2>
+        <p class="lead reveal" data-anim="fade-left" id="exterior-text">Spațiu în aer liber pentru părinți și copii.</p>
+        <div class="grid stagger" id="exterior-grid"><!-- Generat din data/exterior.json -->
+        </div>
+      </div>
+    </section>
 
     <!-- CONTACT + FORMULAR -->
     <section id="contact" class="section section-alt">
@@ -88,15 +132,27 @@
           <h2>Cere o rezervare</h2>
           <p class="lead">Completează formularul și trimite-ne cererea pe WhatsApp sau pe email – revenim cu un răspuns cât de repede.</p>
           <!-- Trimiterea e făcută de main.js: WhatsApp (link wa.me cu mesajul completat) sau email (prin FormSubmit.co).
-               Numărul de WhatsApp și adresa de email vin din continut/_general.md. -->
+               Numărul de WhatsApp și adresa de email vin din data/general.json. -->
           <form id="rezervare-form" class="form" novalidate>
             <label>Nume<input type="text" name="nume" required></label>
             <label>Telefon<input type="tel" name="telefon" required></label>
             <label>Email<input type="email" name="email"></label>
             <label>Data dorită<input type="date" name="data"></label>
             <label>Număr copii<input type="number" name="copii" min="1"></label>
-            <!-- Câte o listă pentru fiecare categorie cu produse (generate din continut/) -->
-            <div class="form-selects" id="form-selects"></div>
+            <label>Tematică
+              <select name="tematica">
+                <option value="">– alege –</option>
+                <!-- Tematicile sunt adăugate de js/main.js -->
+                <option value="Altă tematică (idee proprie)">✨ Altă tematică – spune-ne ideea ta și găsim împreună soluția</option>
+              </select>
+            </label>
+            <label>Aranjament mese
+              <select name="aranjament">
+                <option value="">– alege –</option>
+                <!-- Aranjamentele sunt adăugate de js/main.js -->
+                <option value="Alt aranjament (idee proprie)">✨ Alt aranjament – spune-ne ideea ta și găsim împreună soluția</option>
+              </select>
+            </label>
             <!-- Apare când e aleasă „Altă tematică" sau „Alt aranjament" -->
             <p class="idea-hint" id="idea-hint" hidden>💡 Super! Descrie-ne mai jos ce ți-ai imaginat – tema, culorile, personajele preferate – și te contactăm cu o propunere personalizată.</p>
             <label>Mesaj<textarea name="mesaj" rows="4"></textarea></label>
@@ -115,7 +171,7 @@
         </div>
         <div class="reveal" data-anim="fade-left">
           <h3>Ne găsești aici</h3>
-          <!-- Datele de contact vin din continut/_general.md -->
+          <!-- Datele de contact vin din data/general.json -->
           <ul class="contact-list" id="contact-list"></ul>
           <div class="map placeholder" id="map">Hartă Google Maps (de adăugat)</div>
         </div>
@@ -131,7 +187,7 @@
 
   <a href="#" class="back-to-top" aria-label="Înapoi sus">↑</a>
 
-  <!-- Fereastra „Detalii" a unui produs. Textele și pozele vin din gen/continut.json -->
+  <!-- Fereastra „Detalii" a unui produs. Textele și pozele vin din data/*.json -->
   <div class="details" id="details" role="dialog" aria-modal="true" aria-labelledby="dt-title" hidden>
     <div class="dt-panel">
       <button class="lb-btn dt-close" aria-label="Închide">×</button>
@@ -149,7 +205,7 @@
         <h2 id="dt-title" class="dt-title"></h2>
         <ul class="dt-specs"></ul>
         <p class="dt-price"></p>
-        <div class="dt-desc"></div>
+        <p class="dt-desc"></p>
         <ul class="dt-points"></ul>
         <a href="#contact" class="btn btn-pulse dt-book">Rezervă acum</a>
       </div>

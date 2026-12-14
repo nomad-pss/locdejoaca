@@ -1,0 +1,62 @@
+[
+  {
+    "nume": "Picnic pe pernuțe",
+    "pret": "",
+    "descriere": "Masă joasă din paleți, cu pernuțe pe jos, în stil picnic – copiii stau confortabil, la înălțimea lor.",
+    "puncte": [
+      "Masă joasă din paleți",
+      "Pernuțe pentru fiecare copil"
+    ],
+    "coperta": "/images/mese/picnic-pe-pernute/cover.jpg",
+    "poze": [
+      "/images/mese/picnic-pe-pernute/01.jpg",
+      "/images/mese/picnic-pe-pernute/02.jpg"
+    ]
+  },
+  {
+    "nume": "Mini-party",
+    "pret": "",
+    "descriere": "Mese și scaune mici, din plastic colorat, potrivite pentru cei mai mici invitați.",
+    "puncte": [
+      "Mese și scaune pe măsura copiilor",
+      "Culori vesele"
+    ],
+    "coperta": "/images/mese/mini-party/cover.jpg",
+    "poze": [
+      "/images/mese/mini-party/01.jpg",
+      "/images/mese/mini-party/02.jpg",
+      "/images/mese/mini-party/03.jpg",
+      "/images/mese/mini-party/04.jpg",
+      "/images/mese/mini-party/05.jpg"
+    ]
+  },
+  {
+    "nume": "Family & Friends",
+    "pret": "",
+    "descriere": "Mese negre cu scaune albe – un aranjament elegant pentru copii și adulți deopotrivă.",
+    "puncte": [
+      "Mese negre și scaune albe",
+      "Potrivit pentru copii și adulți"
+    ],
+    "coperta": "/images/mese/family-friends/cover.jpg",
+    "poze": [
+      "/images/mese/family-friends/01.jpg",
+      "/images/mese/family-friends/02.jpg"
+    ]
+  },
+  {
+    "nume": "Gala – Eveniment festiv",
+    "pret": "",
+    "descriere": "Mese rotunde cu fețe de masă albe și scaune albe, pentru evenimentele festive.",
+    "puncte": [
+      "Mese rotunde cu fețe de masă albe",
+      "Scaune albe",
+      "Potrivit pentru evenimente festive"
+    ],
+    "coperta": "/images/mese/gala/cover.jpg",
+    "poze": [
+      "/images/mese/gala/01.jpg",
+      "/images/mese/gala/02.jpg"
+    ]
+  }
+]

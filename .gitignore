@@ -15,8 +15,3 @@ originale/
 
 # Setări locale Claude (server de previzualizare)
 .claude/
-
-# Generat de scripts/genereaza.mjs (pe GitHub îl face Action-ul)
-gen/
-_site/
-node_modules/

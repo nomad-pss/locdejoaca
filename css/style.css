@@ -601,6 +601,3 @@ body.no-scroll { overflow: hidden; }
   .js .reveal { opacity: 1; transform: none; }
 }
 .filters[hidden] { display: none; }
-/* Listele generate din continut/ stau direct în grila formularului */
-.form-selects { display: contents; }
-.dt-desc p + p { margin-top: .6em; }
