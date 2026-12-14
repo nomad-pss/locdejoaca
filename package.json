@@ -1,0 +1,17 @@
+{
+  "name": "kastelul-vesel",
+  "private": true,
+  "description": "Site-ul Kastelul Vesel – generat din folderul continut/",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/genereaza.mjs",
+    "site": "node scripts/genereaza.mjs --site _site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0",
+    "yaml": "^2.6.0"
+  }
+}

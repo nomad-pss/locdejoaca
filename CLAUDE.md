@@ -1,0 +1,70 @@
+# Kastelul Vesel – reguli pentru lucrul în acest repo
+
+- **Fă întotdeauna `git pull` înainte de a începe lucrul** (conținutul se poate edita și din Pages CMS, care face commituri direct pe GitHub).
+- **Dacă modifici structura datelor, actualizează și `.pages.yml`** (câmpurile din `_info.md` / `_general.md` trebuie să corespundă cu cele din Pages CMS).
+- Se lucrează pe ramura `lucru`; `main` e publicată pe GitHub Pages prin GitHub Actions (`.github/workflows/publica.yml`).
+- Utilizatorul scrie în română; textele de pe site și comentariile din cod sunt în română.
+
+## Cum funcționează site-ul
+- Site static, fără framework. `index.html` + `css/style.css` + `js/main.js`.
+- Conținutul stă în `continut/`. Scriptul `scripts/genereaza.mjs` (Node, `npm run build`) îl transformă în
+  `gen/continut.json` și poze optimizate în `gen/img/` (WebP: mare max 1600 px, mic 640 px pentru carduri).
+  `gen/` și `_site/` nu se urcă pe GitHub (le generează Action-ul).
+- `js/main.js` citește `gen/continut.json` și generează: meniul, secțiunile, filtrele, cardurile, galeriile,
+  fereastra „Detalii", listele din formularul de rezervare și datele de contact.
+- Toate căile din site sunt relative (site-ul merge și într-un subfolder, ex. `utilizator.github.io/locdejoaca/`).
+- Pozele originale din `continut/` nu se modifică niciodată.
+
+## Structura `continut/`
+```
+continut/
+  _general.md                        ← texte hero, telefon, WhatsApp, email, adresă, Google Maps, hero_poza
+  _poza-principala.jpg               ← poza de sus (referită din _general.md)
+  _model-produs/                     ← șablon de copiat pentru un produs nou (ignorat de script)
+  10-tematici-petreceri/             ← categorie
+    _info.md
+    10-mese-albe-rotunde/            ← subcategorie (OPȚIONALĂ)
+      _info.md
+      candy-house/                   ← produs
+        _info.md
+        01.jpg, 02.jpg ...
+  20-aranjamente-mese/               ← categorie cu produse direct, fără subcategorii
+    _info.md
+    picnic-pe-pernute/
+      _info.md
+      01.jpg ...
+  30-spatiu-exterior/                ← categorie doar cu poze, fără produse
+    _info.md
+    01.jpg ...
+```
+
+## Reguli de conținut
+- Fișierul de text se numește `_info.md` la toate nivelurile.
+- Format `_info.md`: front-matter YAML între `---` și `---`, apoi text liber (descrierea).
+  - categorie/subcategorie: `titlu`, `ordine` (opțional). Doar categorie, opționale: `meniu`, `meniu_scurt`
+    (text în meniu / pe telefon), `formular` (eticheta listei din formular), `formular_alta` (ex. „Altă tematică").
+  - produs: `nume`, `dimensiuni`, `inaltime`, `pret`, `ordine` (toate opționale); în plus, opționale:
+    `capacitate`, `consum`, `varsta`.
+  - textul de sub front-matter = descrierea afișată pe site (poate lipsi). La produse, rândurile care încep
+    cu `- ` devin lista cu bife din fereastra „Detalii"; restul = paragrafe.
+- Prefixul numeric din numele folderelor (`10-`, `20-`) NU se afișează pe site.
+- Dacă lipsește `titlu`/`nume`, se folosește numele folderului, formatat frumos (`candy-house` → „Candy House").
+- Câmpurile lipsă nu se afișează deloc (fără etichete goale).
+- Subcategoria e opțională: o categorie poate conține subcategorii, direct produse sau direct poze.
+  Un subfolder e subcategorie dacă are la rândul lui subfoldere (produse). Filtrele apar doar dacă există subcategorii.
+- Pozele (`.jpg`, `.jpeg`, `.png`, `.webp`) se afișează în ordinea numelui (sortare naturală); prima e poza de copertă.
+- Numele folderelor ar trebui să fie fără spații și diacritice; dacă apar, scriptul le tratează corect (slug).
+- Orice fișier/folder care începe cu `_` sau `.` (în afară de `_info.md`) se ignoră (ex. `_model-produs`).
+
+## Sortare (categorii, subcategorii, produse – aceeași regulă)
+1. după câmpul `ordine`, crescător;
+2. la egalitate sau dacă lipsește, după prefixul numeric al folderului;
+3. apoi alfabetic după nume/titlu (fără a ține cont de diacritice și majuscule).
+
+Elementele fără `ordine` vin după cele cu `ordine`.
+Dacă două elemente de pe același nivel au aceeași valoare la `ordine`, scriptul afișează un avertisment în log,
+dar NU oprește generarea site-ului. Recomandare: numerotare din 10 în 10 (10, 20, 30).
+
+## Verificare locală
+`npm install` (o dată), `npm run build`, apoi un server static în rădăcina repo-ului
+(VS Code Live Server sau `.claude/serve.ps1` pe portul 5507). Pagina nu merge deschisă direct din fișier (fetch).
