@@ -373,6 +373,15 @@ async function copySite(outDir) {
     });
   }
   await fs.writeFile(path.join(out, '.nojekyll'), '');
+  // Versiune la css/js (style.css?v=…), ca browserele să nu amestece fișiere vechi din cache cu cele noi
+  const hash = crypto.createHash('sha1');
+  for (const f of ['css/style.css', 'js/main.js']) hash.update(await fs.readFile(path.join(ROOT, f)));
+  const v = hash.digest('hex').slice(0, 8);
+  const indexPath = path.join(out, 'index.html');
+  const html = (await fs.readFile(indexPath, 'utf8'))
+    .replace('href="css/style.css"', `href="css/style.css?v=${v}"`)
+    .replace('src="js/main.js"', `src="js/main.js?v=${v}"`);
+  await fs.writeFile(indexPath, html);
   console.log(`📦 Site complet copiat în ${rel(out)}/`);
 }
 

@@ -63,6 +63,6 @@ Apoi, de fiecare dată:
 2. Deschide `index.html` cu **Live Server** din VS Code (nu prin dublu-clic).
 
 ## Publicare
-- Lucrul se face pe ramura `lucru`. Site-ul public se actualizează automat când modificările ajung pe `main`
-  (GitHub Actions rulează scriptul și publică site-ul).
+- Site-ul public se actualizează automat la fiecare modificare pe ramura `lucru`
+  (GitHub Actions rulează scriptul și publică site-ul în 1–2 minute; urmărești în fila **Actions** de pe GitHub).
 - Din **Pages CMS** (app.pagescms.org) poți edita textele din `_info.md` și `_general.md` și poți încărca poze.
