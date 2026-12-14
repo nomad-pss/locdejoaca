@@ -1,6 +1,6 @@
 # Generează site-ul din continut/ și îl publică pe GitHub Pages.
 # - La fiecare push: rulează scriptul (verifică dacă totul se generează corect).
-# - Doar pe ramura main: publică rezultatul pe GitHub Pages.
+# - Doar pe ramura publicată (lucru): publică rezultatul pe GitHub Pages.
 # Setare necesară o singură dată: Settings → Pages → Source: „GitHub Actions".
 name: Generează și publică site-ul
 
@@ -43,13 +43,13 @@ jobs:
         run: npm run site
 
       - name: Pregătește publicarea
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/lucru'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/lucru'
     needs: build
     runs-on: ubuntu-latest
     environment:

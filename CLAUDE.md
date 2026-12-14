@@ -2,7 +2,7 @@
 
 - **Fă întotdeauna `git pull` înainte de a începe lucrul** (conținutul se poate edita și din Pages CMS, care face commituri direct pe GitHub).
 - **Dacă modifici structura datelor, actualizează și `.pages.yml`** (câmpurile din `_info.md` / `_general.md` trebuie să corespundă cu cele din Pages CMS).
-- Se lucrează pe ramura `lucru`; `main` e publicată pe GitHub Pages prin GitHub Actions (`.github/workflows/publica.yml`).
+- Site-ul public se publică din ramura `lucru`, prin GitHub Actions (`.github/workflows/publica.yml`): la fiecare push pe `lucru` scriptul rulează și site-ul se publică. Pe alte ramuri Action-ul doar verifică generarea.
 - Utilizatorul scrie în română; textele de pe site și comentariile din cod sunt în română.
 
 ## Cum funcționează site-ul
