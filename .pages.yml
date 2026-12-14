@@ -1,0 +1,195 @@
+# Configurația Pages CMS (https://app.pagescms.org) pentru site-ul Kastelul Vesel.
+# Descrie ce fișiere din data/ se pot edita și ce câmpuri are fiecare.
+# Documentație: https://pagescms.org/docs/configuration/
+
+# Pozele: toate stau în folderul images/ din repo.
+# În fișierele JSON se scriu ca „/images/…"; site-ul le transformă singur în căi relative.
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  # ---------------------------------------------------------------- TEMATICI
+  - name: tematici
+    label: Tematici
+    type: file
+    path: data/tematici.json
+    list: true
+    fields:
+      - name: nume
+        label: Nume tematică
+        type: string
+        required: true
+        description: Apare pe card, în fereastra „Detalii" și în lista din formularul de rezervare.
+      - name: tip_mese
+        label: Tip mese
+        type: select
+        required: true
+        description: După acest câmp se fac filtrele de deasupra tematicilor. Pentru un tip nou de mese, adaugă-l în lista de valori din .pages.yml.
+        options:
+          values:
+            - Mese albe rotunde
+            - Mese mici din plastic
+            - Mese negre
+            - Mese din paleți
+      - name: dimensiuni
+        label: Dimensiuni (lungime × lățime)
+        type: string
+        description: 'Ex.: 7 × 6 m. Lasă gol dacă nu știi.'
+      - name: inaltime
+        label: Înălțime
+        type: string
+        description: 'Ex.: 4 m'
+      - name: capacitate
+        label: Capacitate
+        type: string
+        description: 'Ex.: max. 13 copii'
+      - name: consum
+        label: Consum curent
+        type: string
+        description: 'Ex.: 1,5 kWh'
+      - name: varsta
+        label: Vârstă recomandată
+        type: string
+        description: 'Ex.: 3–10 ani'
+      - name: pret
+        label: Preț
+        type: string
+        description: 'Scrie doar suma (ex. 999) și pe site apare „Preț 999 lei”; sau un text întreg (ex. de la 999 lei / 3 ore). Lasă gol ca să nu apară prețul.'
+      - name: descriere
+        label: Descriere
+        type: text
+      - name: puncte
+        label: Ce include (listă)
+        type: string
+        list: true
+      - name: coperta
+        label: Poza de pe card
+        type: image
+        description: Poza mică afișată pe card. Dacă lipsește, se folosește prima poză din galerie.
+      - name: poze
+        label: Galerie poze
+        type: image
+        description: Pozele din fereastra „Detalii", în ordinea afișării.
+        options:
+          multiple: true
+
+  # ---------------------------------------------------------------- ARANJAMENTE MESE
+  - name: aranjamente
+    label: Aranjamente mese
+    type: file
+    path: data/aranjamente.json
+    list: true
+    fields:
+      - name: nume
+        label: Nume aranjament
+        type: string
+        required: true
+        description: Apare pe card, în fereastra „Detalii" și în lista din formularul de rezervare.
+      - name: pret
+        label: Preț
+        type: string
+        description: 'Scrie doar suma (ex. 999) și pe site apare „Preț 999 lei”; sau un text întreg (ex. de la 999 lei). Lasă gol ca să nu apară prețul.'
+      - name: descriere
+        label: Descriere
+        type: text
+      - name: puncte
+        label: Ce include (listă)
+        type: string
+        list: true
+      - name: coperta
+        label: Poza de pe card
+        type: image
+        description: Dacă lipsește, se folosește prima poză din galerie.
+      - name: poze
+        label: Galerie poze
+        type: image
+        options:
+          multiple: true
+
+  # ---------------------------------------------------------------- SPAȚIU EXTERIOR
+  - name: exterior
+    label: Spațiu exterior
+    type: file
+    path: data/exterior.json
+    fields:
+      - name: titlu
+        label: Titlul secțiunii
+        type: string
+      - name: text
+        label: Text sub titlu
+        type: text
+      - name: poze
+        label: Poze
+        type: object
+        list: true
+        fields:
+          - name: poza
+            label: Poza mare
+            type: image
+            required: true
+          - name: miniatura
+            label: Poza mică (opțional)
+            type: image
+            description: Versiunea mică afișată în pagină. Dacă lipsește, se folosește poza mare.
+          - name: descriere
+            label: Ce se vede în poză
+            type: string
+            description: Text scurt pentru cititoarele de ecran și motoarele de căutare.
+
+  # ---------------------------------------------------------------- GENERAL
+  - name: general
+    label: Texte și contact
+    type: file
+    path: data/general.json
+    fields:
+      - name: hero_titlu
+        label: Titlul mare de sus
+        type: string
+        description: 'Ex.: Petreceri de neuitat pentru'
+      - name: hero_titlu_evidentiat
+        label: Cuvântul colorat de la finalul titlului
+        type: string
+        description: 'Ex.: copii'
+      - name: hero_subtitlu
+        label: Textul de sub titlu
+        type: text
+      - name: hero_buton
+        label: Textul butonului de sus
+        type: string
+      - name: hero_poza
+        label: Poza mare de sus
+        type: image
+      - name: tematici_titlu
+        label: Titlul secțiunii Tematici
+        type: string
+      - name: tematici_text
+        label: Textul secțiunii Tematici
+        type: text
+      - name: aranjamente_titlu
+        label: Titlul secțiunii Aranjamente
+        type: string
+      - name: aranjamente_text
+        label: Textul secțiunii Aranjamente
+        type: text
+      - name: telefon
+        label: Telefon
+        type: string
+        description: 'Cum vrei să apară pe site, ex.: 0785 755 828'
+      - name: whatsapp
+        label: Număr WhatsApp
+        type: string
+        description: Aici ajung cererile trimise pe WhatsApp din formular.
+      - name: email
+        label: Email
+        type: string
+        description: Aici ajung cererile trimise pe email (prin FormSubmit). La o adresă nouă, FormSubmit trimite o dată un email de activare.
+      - name: adresa
+        label: Adresă
+        type: string
+      - name: google_maps
+        label: Link Google Maps
+        type: string
+        description: 'Link-ul locației (buton „Vezi pe hartă") sau link-ul de „Încorporează o hartă" (începe cu https://www.google.com/maps/embed – apare harta direct în pagină).'

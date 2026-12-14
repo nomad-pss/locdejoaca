@@ -1,0 +1,255 @@
+[
+  {
+    "nume": "Candy House",
+    "tip_mese": "Mese albe rotunde",
+    "dimensiuni": "7 × 6 m",
+    "inaltime": "4 m",
+    "pret": "10",
+    "descriere": "Un castel gonflabil ca o casă de dulciuri: bastoane de bomboane, acadele și culori pastel. Sala este decorată în aceeași temă, cu baloane și ghirlande.",
+    "puncte": [
+      "Castel gonflabil tematic Candy House",
+      "Decor asortat în toată sala",
+      "Mese albe rotunde și scaune albe pentru invitați"
+    ],
+    "coperta": "/images/tematici/candy-house/cover.jpg",
+    "poze": [
+      "/images/tematici/candy-house/01.jpg",
+      "/images/tematici/candy-house/02.jpg",
+      "/images/tematici/candy-house/03.jpg",
+      "/images/tematici/candy-house/04.jpg",
+      "/images/tematici/candy-house/05.jpg",
+      "/images/tematici/candy-house/06.jpg"
+    ]
+  },
+  {
+    "nume": "Cartoons",
+    "tip_mese": "Mese albe rotunde",
+    "dimensiuni": "4,5 × 4,5 m",
+    "inaltime": "4 m",
+    "consum": "1,5 kWh",
+    "descriere": "Tobogan gonflabil colorat, cu personaje din desenele animate preferate ale copiilor.",
+    "puncte": [
+      "Tobogan gonflabil cu personaje din desene animate",
+      "Decor colorat în sală",
+      "Mese albe rotunde pentru invitați"
+    ],
+    "coperta": "/images/tematici/cartoons/cover.jpg",
+    "poze": [
+      "/images/tematici/cartoons/01.jpg",
+      "/images/tematici/cartoons/02.jpg",
+      "/images/tematici/cartoons/03.jpg"
+    ]
+  },
+  {
+    "nume": "Circul Vesel",
+    "tip_mese": "Mese albe rotunde",
+    "dimensiuni": "6 × 4 m",
+    "inaltime": "4 m",
+    "consum": "1,5 kWh",
+    "descriere": "Un cort de circ gonflabil, în dungi roșu cu alb, cu tobogan – petrecerea se mută în arena circului!",
+    "puncte": [
+      "Cort de circ gonflabil cu tobogan",
+      "Decor în tema circului",
+      "Mese albe rotunde pentru invitați"
+    ],
+    "coperta": "/images/tematici/circul-vesel/cover.jpg",
+    "poze": [
+      "/images/tematici/circul-vesel/01.jpg",
+      "/images/tematici/circul-vesel/02.jpg",
+      "/images/tematici/circul-vesel/03.jpg"
+    ]
+  },
+  {
+    "nume": "Goal Party",
+    "tip_mese": "Mese albe rotunde",
+    "dimensiuni": "5 × 6 m",
+    "inaltime": "4,8 m",
+    "consum": "1,5 kWh",
+    "descriere": "Pentru micii fotbaliști: o poartă de fotbal gonflabilă uriașă, cu minge și mănuși de portar.",
+    "puncte": [
+      "Poartă de fotbal gonflabilă",
+      "Perfectă pentru jocuri și concursuri cu penalty-uri",
+      "Mese albe rotunde pentru invitați"
+    ],
+    "coperta": "/images/tematici/goal-party/cover.jpg",
+    "poze": [
+      "/images/tematici/goal-party/01.jpg",
+      "/images/tematici/goal-party/02.jpg",
+      "/images/tematici/goal-party/03.jpg"
+    ]
+  },
+  {
+    "nume": "Crăciun Expres",
+    "tip_mese": "Mese mici din plastic",
+    "descriere": "Trenulețul gonflabil al lui Moș Crăciun, cu bastoane de bomboane și decor de sărbătoare – ideal pentru petrecerile de iarnă.",
+    "puncte": [
+      "Tren gonflabil de Crăciun",
+      "Decor de sărbătoare",
+      "Mese și scaune mici, colorate, pentru copii"
+    ],
+    "coperta": "/images/tematici/craciun-expres/cover.jpg",
+    "poze": [
+      "/images/tematici/craciun-expres/01.jpg",
+      "/images/tematici/craciun-expres/02.jpg",
+      "/images/tematici/craciun-expres/03.jpg",
+      "/images/tematici/craciun-expres/04.jpg",
+      "/images/tematici/craciun-expres/05.jpg"
+    ]
+  },
+  {
+    "nume": "Mega Profi",
+    "tip_mese": "Mese mici din plastic",
+    "descriere": "Un tobogan gonflabil mare și colorat, pentru copiii cărora le place viteza.",
+    "puncte": [
+      "Tobogan gonflabil mare",
+      "Mese și scaune mici, colorate, pentru copii"
+    ],
+    "coperta": "/images/tematici/mega-profi/cover.jpg",
+    "poze": [
+      "/images/tematici/mega-profi/01.jpg",
+      "/images/tematici/mega-profi/02.jpg",
+      "/images/tematici/mega-profi/03.jpg"
+    ]
+  },
+  {
+    "nume": "Piscina Unicorn",
+    "tip_mese": "Mese mici din plastic",
+    "descriere": "Piscină cu bile colorate, cu unicorn și tobogan – preferata celor mici.",
+    "puncte": [
+      "Piscină cu bile și tobogan",
+      "Temă unicorn, în culori vesele",
+      "Mese și scaune mici, colorate, pentru copii"
+    ],
+    "coperta": "/images/tematici/piscina-unicorn/cover.jpg",
+    "poze": [
+      "/images/tematici/piscina-unicorn/01.jpg",
+      "/images/tematici/piscina-unicorn/02.jpg",
+      "/images/tematici/piscina-unicorn/03.jpg",
+      "/images/tematici/piscina-unicorn/04.jpg",
+      "/images/tematici/piscina-unicorn/05.jpg",
+      "/images/tematici/piscina-unicorn/06.jpg"
+    ]
+  },
+  {
+    "nume": "Play Station",
+    "tip_mese": "Mese mici din plastic",
+    "descriere": "Castel gonflabil cu ursuleți și turnulețe, plus spațiu de joacă pentru toată gașca.",
+    "puncte": [
+      "Castel gonflabil de sărit",
+      "Mese și scaune mici, colorate, pentru copii"
+    ],
+    "coperta": "/images/tematici/play-station/cover.jpg",
+    "poze": [
+      "/images/tematici/play-station/01.jpg",
+      "/images/tematici/play-station/02.jpg",
+      "/images/tematici/play-station/03.jpg",
+      "/images/tematici/play-station/04.jpg",
+      "/images/tematici/play-station/05.jpg",
+      "/images/tematici/play-station/06.jpg"
+    ]
+  },
+  {
+    "nume": "Block Fun",
+    "tip_mese": "Mese negre",
+    "descriere": "Un castel gonflabil construit parcă din cuburi colorate, cu tobogan.",
+    "puncte": [
+      "Castel gonflabil „din cuburi” cu tobogan",
+      "Mese negre și scaune albe pentru invitați"
+    ],
+    "coperta": "/images/tematici/block-fun/cover.jpg",
+    "poze": [
+      "/images/tematici/block-fun/01.jpg",
+      "/images/tematici/block-fun/02.jpg",
+      "/images/tematici/block-fun/03.jpg"
+    ]
+  },
+  {
+    "nume": "Jungla",
+    "tip_mese": "Mese negre",
+    "descriere": "Aventură în junglă: castel gonflabil cu palmieri, girafă, elefant și tobogane.",
+    "puncte": [
+      "Castel gonflabil cu animale din junglă și tobogane",
+      "Mese negre și scaune albe pentru invitați"
+    ],
+    "coperta": "/images/tematici/jungla/cover.jpg",
+    "poze": [
+      "/images/tematici/jungla/01.jpg",
+      "/images/tematici/jungla/02.jpg",
+      "/images/tematici/jungla/03.jpg",
+      "/images/tematici/jungla/04.jpg"
+    ]
+  },
+  {
+    "nume": "Unicorn Dreamland",
+    "tip_mese": "Mese negre",
+    "descriere": "Lumea unicornilor, în culori pastel: castel gonflabil cu unicorni și decor asortat.",
+    "puncte": [
+      "Castel gonflabil cu unicorni",
+      "Decor în culori pastel",
+      "Mese negre și scaune albe pentru invitați"
+    ],
+    "coperta": "/images/tematici/unicorn-dreamland/cover.jpg",
+    "poze": [
+      "/images/tematici/unicorn-dreamland/01.jpg",
+      "/images/tematici/unicorn-dreamland/02.jpg",
+      "/images/tematici/unicorn-dreamland/03.jpg",
+      "/images/tematici/unicorn-dreamland/04.jpg"
+    ]
+  },
+  {
+    "nume": "Corturi",
+    "tip_mese": "Mese din paleți",
+    "descriere": "Căsuțe tip cort, cuburi mari de construit și bile colorate – un loc de joacă de explorat, cu masă de picnic din paleți.",
+    "puncte": [
+      "Corturi tip teepee pentru copii",
+      "Cuburi mari de construit și bile colorate",
+      "Masă joasă din paleți, în stil picnic"
+    ],
+    "coperta": "/images/tematici/corturi/cover.jpg",
+    "poze": [
+      "/images/tematici/corturi/01.jpg",
+      "/images/tematici/corturi/02.jpg",
+      "/images/tematici/corturi/03.jpg",
+      "/images/tematici/corturi/04.jpg",
+      "/images/tematici/corturi/05.jpg"
+    ]
+  },
+  {
+    "nume": "Crăciun Fericit",
+    "tip_mese": "Mese din paleți",
+    "descriere": "Căsuța gonflabilă a lui Moș Crăciun, cu piscină cu bile și tobogan.",
+    "puncte": [
+      "Căsuță gonflabilă de Crăciun cu piscină cu bile și tobogan",
+      "Decor de sărbătoare",
+      "Masă joasă din paleți, în stil picnic"
+    ],
+    "coperta": "/images/tematici/craciun-fericit/cover.jpg",
+    "poze": [
+      "/images/tematici/craciun-fericit/01.jpg",
+      "/images/tematici/craciun-fericit/02.jpg",
+      "/images/tematici/craciun-fericit/03.jpg",
+      "/images/tematici/craciun-fericit/04.jpg",
+      "/images/tematici/craciun-fericit/05.jpg",
+      "/images/tematici/craciun-fericit/06.jpg"
+    ]
+  },
+  {
+    "nume": "Trambulina Crăciun",
+    "tip_mese": "Mese din paleți",
+    "descriere": "Trambulină cu plasă de protecție și căsuță gonflabilă de Crăciun cu tobogan.",
+    "puncte": [
+      "Trambulină cu plasă de protecție",
+      "Căsuță gonflabilă de Crăciun cu tobogan",
+      "Masă joasă din paleți, în stil picnic"
+    ],
+    "coperta": "/images/tematici/trambulina-craciun/cover.jpg",
+    "poze": [
+      "/images/tematici/trambulina-craciun/01.jpg",
+      "/images/tematici/trambulina-craciun/02.jpg",
+      "/images/tematici/trambulina-craciun/03.jpg",
+      "/images/tematici/trambulina-craciun/04.jpg",
+      "/images/tematici/trambulina-craciun/05.jpg",
+      "/images/tematici/trambulina-craciun/06.jpg"
+    ]
+  }
+]

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loc de joacă – petreceri pentru copii</title>
+  <meta name="description" content="Loc de joacă și petreceri tematice pentru copii: tematici, aranjamente de mese, spațiu exterior.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Bară de progres la derulare -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Kastelul Vesel – loc de joacă">
+        <span class="logo-name">Kastelul Vesel</span>
+        <span class="logo-sub">Loc de joacă</span>
+      </a>
+      <nav class="nav" aria-label="Meniu">
+        <!-- Pe telefon, linkurile trec pe un al doilea rând, sub logo -->
+        <div class="nav-links">
+          <a href="#tematici">Tematici</a>
+          <a href="#mese">Aranjamente<span class="lbl-full"> mese</span></a>
+          <a href="#exterior"><span class="lbl-full">Spațiu exterior</span><span class="lbl-short">Exterior</span></a>        </div>
+        <a href="#contact" class="btn btn-small">Rezervă</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <!-- Forme decorative care plutesc și se mișcă la derulare (parallax) -->
+      <div class="hero-shapes" aria-hidden="true">
+        <span class="shape shape-1" data-speed="0.25"></span>
+        <span class="shape shape-2" data-speed="-0.15"></span>
+        <span class="shape shape-3" data-speed="0.4"></span>
+        <span class="shape shape-4" data-speed="-0.3"></span>
+        <span class="shape shape-5" data-speed="0.2"></span>
+        <span class="balloon balloon-1" data-speed="0.5"></span>
+        <span class="balloon balloon-2" data-speed="0.35"></span>
+        <span class="balloon balloon-3" data-speed="0.6"></span>
+      </div>
+      <!-- Poza de profil: apare cu zoom, apoi se mișcă lent (efect Ken Burns) -->
+      <div class="hero-banner">
+        <div class="hero-banner-inner" data-speed="0.12">
+          <img id="hero-img" src="images/profil-loc-de-joaca.jpg" width="1280" height="787"
+               alt="Kastelul Vesel – castel cu curcubeu și grădină cu flori. Atenție! Începe joaca…">
+          <!-- Sclipiri care licăresc peste poză -->
+          <span class="sparkle" style="top:14%;left:30%"></span>
+          <span class="sparkle" style="top:22%;left:72%;animation-delay:.8s"></span>
+          <span class="sparkle" style="top:46%;left:18%;animation-delay:1.6s"></span>
+          <span class="sparkle" style="top:38%;left:84%;animation-delay:.4s"></span>
+          <span class="sparkle" style="top:60%;left:50%;animation-delay:2.1s"></span>
+          <span class="sparkle" style="top:8%;left:52%;animation-delay:1.2s"></span>
+        </div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-card">
+          <h1 class="hero-title" id="hero-title">
+            <span class="word" style="--i:0">Petreceri</span>
+            <span class="word" style="--i:1">de</span>
+            <span class="word" style="--i:2">neuitat</span>
+            <span class="word" style="--i:3">pentru</span>
+            <span class="word accent" style="--i:4">copii</span>
+          </h1>
+          <p class="hero-sub" id="hero-sub">Tematici gonflabile, aranjamente de mese și spațiu exterior – totul într-un singur loc.</p>
+          <a href="#contact" class="btn btn-pulse hero-cta" id="hero-cta">Cere o rezervare</a>
+        </div>
+      </div>
+      <svg class="wave wave-bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,100 L0,100 Z"></path>
+      </svg>
+    </section>
+
+    <!-- TEMATICI -->
+    <section id="tematici" class="section">
+      <div class="container">
+        <h2 class="reveal" data-anim="fade-up" id="tematici-titlu">Tematici petreceri</h2>
+        <p class="lead reveal" data-anim="fade-up" id="tematici-text">Alege tematica preferată pentru petrecerea copilului tău. Apasă pe o tematică pentru toate pozele.</p>
+
+        <!-- Filtre după tipul de mese -->
+        <div class="filters reveal" data-anim="fade-up" role="group" aria-label="Filtrează tematicile">
+          <button class="filter active" data-filter="all">Toate</button>
+          <!-- Butoanele pentru fiecare tip de mese sunt generate din data/tematici.json -->
+        </div>
+
+        <!-- Fiecare card deschide fereastra Detalii cu toate pozele -->
+        <div class="grid stagger" id="tematici-grid"><!-- Cardurile sunt generate de js/main.js din data/tematici.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ARANJAMENTE MESE -->
+    <section id="mese" class="section section-alt">
+      <svg class="wave wave-top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 C300,0 600,100 900,50 C1140,10 1300,60 1440,40 L1440,0 L0,0 Z"></path>
+      </svg>
+      <div class="container">
+        <h2 class="reveal" data-anim="fade-right" id="mese-titlu">Aranjamente mese</h2>
+        <p class="lead reveal" data-anim="fade-right" id="mese-text">De la picnic pe pernuțe la eveniment festiv.</p>
+        <div class="grid stagger" id="mese-grid"><!-- Generat din data/aranjamente.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SPATIU EXTERIOR -->
+    <section id="exterior" class="section">
+      <svg class="wave wave-top wave-light" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C360,90 720,10 1080,60 C1260,85 1360,50 1440,40 L1440,0 L0,0 Z"></path>
+      </svg>
+      <div class="container">
+        <h2 class="reveal" data-anim="fade-left" id="exterior-titlu">Spațiu exterior</h2>
+        <p class="lead reveal" data-anim="fade-left" id="exterior-text">Spațiu în aer liber pentru părinți și copii.</p>
+        <div class="grid stagger" id="exterior-grid"><!-- Generat din data/exterior.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + FORMULAR -->
+    <section id="contact" class="section section-alt">
+      <svg class="wave wave-top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,50 C240,0 480,90 720,50 C960,10 1200,80 1440,30 L1440,0 L0,0 Z"></path>
+      </svg>
+      <div class="container contact-grid">
+        <div class="reveal" data-anim="fade-right">
+          <h2>Cere o rezervare</h2>
+          <p class="lead">Completează formularul și trimite-ne cererea pe WhatsApp sau pe email – revenim cu un răspuns cât de repede.</p>
+          <!-- Trimiterea e făcută de main.js: WhatsApp (link wa.me cu mesajul completat) sau email (prin FormSubmit.co).
+               Numărul de WhatsApp și adresa de email vin din data/general.json. -->
+          <form id="rezervare-form" class="form" novalidate>
+            <label>Nume<input type="text" name="nume" required></label>
+            <label>Telefon<input type="tel" name="telefon" required></label>
+            <label>Email<input type="email" name="email"></label>
+            <label>Data dorită<input type="date" name="data"></label>
+            <label>Număr copii<input type="number" name="copii" min="1"></label>
+            <label>Tematică
+              <select name="tematica">
+                <option value="">– alege –</option>
+                <!-- Tematicile sunt adăugate de js/main.js -->
+                <option value="Altă tematică (idee proprie)">✨ Altă tematică – spune-ne ideea ta și găsim împreună soluția</option>
+              </select>
+            </label>
+            <label>Aranjament mese
+              <select name="aranjament">
+                <option value="">– alege –</option>
+                <!-- Aranjamentele sunt adăugate de js/main.js -->
+                <option value="Alt aranjament (idee proprie)">✨ Alt aranjament – spune-ne ideea ta și găsim împreună soluția</option>
+              </select>
+            </label>
+            <!-- Apare când e aleasă „Altă tematică" sau „Alt aranjament" -->
+            <p class="idea-hint" id="idea-hint" hidden>💡 Super! Descrie-ne mai jos ce ți-ai imaginat – tema, culorile, personajele preferate – și te contactăm cu o propunere personalizată.</p>
+            <label>Mesaj<textarea name="mesaj" rows="4"></textarea></label>
+            <div class="send-buttons">
+              <button type="submit" class="btn btn-whatsapp" data-send="whatsapp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4.1c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+                Trimite pe WhatsApp
+              </button>
+              <button type="submit" class="btn btn-email" data-send="email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.3V17h16V7.3l-8 5.4-8-5.4ZM5.4 7 12 11.4 18.6 7H5.4Z"/></svg>
+                Trimite pe email
+              </button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="reveal" data-anim="fade-left">
+          <h3>Ne găsești aici</h3>
+          <!-- Datele de contact vin din data/general.json -->
+          <ul class="contact-list" id="contact-list"></ul>
+          <div class="map placeholder" id="map">Hartă Google Maps (de adăugat)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="an"></span> Loc de joacă. Toate drepturile rezervate.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" aria-label="Înapoi sus">↑</a>
+
+  <!-- Fereastra „Detalii" a unui produs. Textele și pozele vin din data/*.json -->
+  <div class="details" id="details" role="dialog" aria-modal="true" aria-labelledby="dt-title" hidden>
+    <div class="dt-panel">
+      <button class="lb-btn dt-close" aria-label="Închide">×</button>
+      <div class="dt-media">
+        <div class="dt-main">
+          <img class="dt-img" alt="">
+          <button class="lb-btn dt-prev" aria-label="Poza anterioară">‹</button>
+          <button class="lb-btn dt-next" aria-label="Poza următoare">›</button>
+          <button class="dt-zoom" aria-label="Vezi poza mare">⤢</button>
+        </div>
+        <div class="dt-thumbs"></div>
+      </div>
+      <div class="dt-info">
+        <p class="dt-cat"></p>
+        <h2 id="dt-title" class="dt-title"></h2>
+        <ul class="dt-specs"></ul>
+        <p class="dt-price"></p>
+        <p class="dt-desc"></p>
+        <ul class="dt-points"></ul>
+        <a href="#contact" class="btn btn-pulse dt-book">Rezervă acum</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Galerie foto (se deschide la clic pe un card) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie foto" hidden>
+    <button class="lb-btn lb-close" aria-label="Închide">×</button>
+    <button class="lb-btn lb-prev" aria-label="Poza anterioară">‹</button>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="">
+      <figcaption class="lb-caption"><span class="lb-title"></span> <span class="lb-counter"></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" aria-label="Poza următoare">›</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
