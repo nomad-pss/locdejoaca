@@ -66,5 +66,7 @@ Dacă două elemente de pe același nivel au aceeași valoare la `ordine`, scrip
 dar NU oprește generarea site-ului. Recomandare: numerotare din 10 în 10 (10, 20, 30).
 
 ## Verificare locală
-`npm install` (o dată), `npm run build`, apoi un server static în rădăcina repo-ului
-(VS Code Live Server sau `.claude/serve.ps1` pe portul 5507). Pagina nu merge deschisă direct din fișier (fetch).
+`PORNESTE-SITE.bat` (dublu-click) sau `npm start`: rulează `scripts/server.mjs`, care generează datele, pornește
+un server pe portul 5507 (sau următorul liber; `PORT=` îl schimbă), urmărește `continut/` (regenerare + reîncărcare
+automată în browser) și `index.html`/`css/`/`js/` (doar reîncărcare). `GENEREAZA-SITE.bat` / `npm run build` =
+o singură generare. Pagina nu merge deschisă direct din fișier (fetch). Fișierele `.bat` au CRLF (`.gitattributes`).

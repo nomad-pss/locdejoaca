@@ -1,0 +1,2 @@
+# Fișierele .bat trebuie să aibă terminații de rând Windows (CRLF)
+*.bat text eol=crlf

@@ -57,10 +57,23 @@ Ce începe cu `_` sau `.` e ignorat (de ex. `_model-produs`), deci acolo poți �
 Textele de sus, telefonul, WhatsApp-ul, emailul, adresa și linkul Google Maps sunt în `continut/_general.md`.
 
 ## Văd modificările pe calculator
-O singură dată: instalează [Node.js](https://nodejs.org) și rulează în folderul proiectului `npm install`.
-Apoi, de fiecare dată:
-1. `npm run build` – generează site-ul din `continut/` (afișează și avertismentele, dacă sunt).
-2. Deschide `index.html` cu **Live Server** din VS Code (nu prin dublu-clic).
+O singură dată: instalează [Node.js](https://nodejs.org) (varianta LTS).
+
+**Dublu-click pe `PORNESTE-SITE.bat`** (în folderul proiectului). Fereastra care se deschide:
+1. instalează programele necesare, dacă lipsesc (doar prima dată, durează puțin);
+2. generează datele site-ului din `continut/`;
+3. pornește site-ul local și îl deschide în browser (`http://localhost:5507`);
+4. urmărește folderul `continut/`: când adaugi, redenumești sau ștergi foldere și poze
+   ori salvezi un `_info.md`, datele se regenerează și **pagina se reîncarcă singură**.
+   La fel la modificări în `index.html`, `css/` sau `js/`.
+
+Fereastra trebuie să rămână deschisă cât lucrezi. **Pentru oprire, închide fereastra.**
+Tot acolo apar avertismentele (de ex. două produse cu aceeași `ordine`) și erorile.
+
+Dacă vrei doar să regenerezi datele o dată, fără server: dublu-click pe **`GENEREAZA-SITE.bat`**.
+
+Din terminal, echivalentele sunt `npm start` (server + urmărire) și `npm run build` (o singură generare).
+Pagina nu merge deschisă prin dublu-click pe `index.html`; are nevoie de server.
 
 ## Publicare
 - Site-ul public se actualizează automat la fiecare modificare pe ramura `lucru`

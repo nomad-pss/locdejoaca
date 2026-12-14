@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/genereaza.mjs",
-    "site": "node scripts/genereaza.mjs --site _site"
+    "site": "node scripts/genereaza.mjs --site _site",
+    "start": "node scripts/server.mjs",
+    "watch": "node scripts/server.mjs"
   },
   "engines": {
     "node": ">=20"
