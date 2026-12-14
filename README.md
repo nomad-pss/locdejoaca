@@ -62,7 +62,7 @@ O singură dată: instalează [Node.js](https://nodejs.org) (varianta LTS).
 **Dublu-click pe `PORNESTE-SITE.bat`** (în folderul proiectului). Fereastra care se deschide:
 1. instalează programele necesare, dacă lipsesc (doar prima dată, durează puțin);
 2. generează datele site-ului din `continut/`;
-3. pornește site-ul local și îl deschide în browser (`http://localhost:5507`);
+3. pornește site-ul local și îl deschide în browser (adresa e afișată în fereastră, de ex. `http://localhost:5508`);
 4. urmărește folderul `continut/`: când adaugi, redenumești sau ștergi foldere și poze
    ori salvezi un `_info.md`, datele se regenerează și **pagina se reîncarcă singură**.
    La fel la modificări în `index.html`, `css/` sau `js/`.
