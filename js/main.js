@@ -1,14 +1,11 @@
 /* =====================================================================
    Kastelul Vesel – scriptul site-ului
    ---------------------------------------------------------------------
-   Conținutul (tematici, aranjamente, spațiu exterior, texte, contact) NU
-   mai e scris în pagină: vine din fișierele JSON din folderul data/,
-   pe care le editezi din Pages CMS (app.pagescms.org):
-     data/general.json      – texte de sus, titluri secțiuni, telefon, WhatsApp, email, adresă, hartă
-     data/tematici.json     – lista de tematici (cu tipul de mese, dimensiuni, poze…)
-     data/aranjamente.json  – lista de aranjamente de mese
-     data/exterior.json     – textul și pozele pentru spațiul exterior
-   O tematică sau un tip de mese nou apare automat: card, filtru, formular.
+   Conținutul NU e scris în pagină. El stă în folderul continut/ (foldere +
+   fișiere _info.md + poze), din care scripts/genereaza.mjs produce
+   gen/continut.json și pozele optimizate din gen/img/.
+   O categorie, subcategorie sau un produs nou apare automat peste tot:
+   meniu, secțiune, filtre, carduri, galerie, formular.
    Atenție: fișierele se încarcă cu fetch(), deci pagina trebuie deschisă
    printr-un server (GitHub Pages, Live Server), nu direct din fișier.
    ===================================================================== */
@@ -60,7 +57,7 @@ if (document.fonts) document.fonts.ready.then(fitLogo);
 $('#an').textContent = new Date().getFullYear();
 
 // ===== CONTACT – unde ajung cererile de rezervare =====
-// Valorile de aici sunt doar o rezervă: cele reale vin din data/general.json.
+// Valorile de aici sunt doar o rezervă: cele reale vin din continut/_general.md.
 const CONTACT = {
   whatsapp: '40785755828',
   email: 'kastelulvesel@gmail.com',
@@ -77,7 +74,9 @@ function buildRequest() {
   const rows = [
     ['Nume', v('nume')], ['Telefon', v('telefon')], ['Email', v('email')],
     ['Data dorită', dataRo], ['Număr copii', v('copii')],
-    ['Tematică', v('tematica')], ['Aranjament mese', v('aranjament')], ['Mesaj', v('mesaj')],
+    // câte un rând pentru fiecare listă generată din continut/ (Tematică, Aranjament mese…)
+    ...productSelects().map((s) => [s.dataset.label, s.value.trim()]),
+    ['Mesaj', v('mesaj')],
   ].filter(([, x]) => x);
   return { rows, name: v('nume') };
 }
@@ -142,13 +141,13 @@ form.addEventListener('submit', (e) => {
 // „Altă tematică / Alt aranjament": arată un mesaj care invită la descrierea ideii
 const ideaHint = $('#idea-hint');
 const mesaj = form.elements.mesaj;
+const productSelects = () => [...form.querySelectorAll('#form-selects select')];
 function updateIdeaHint() {
-  const custom = ['tematica', 'aranjament'].some((n) => form.elements[n].value.includes('idee proprie'));
+  const custom = productSelects().some((s) => s.value.includes('idee proprie'));
   ideaHint.hidden = !custom;
   mesaj.placeholder = custom ? 'Ex.: o petrecere cu dinozauri, în verde și portocaliu, pentru 15 copii…' : '';
 }
-form.elements.tematica.addEventListener('change', updateIdeaHint);
-form.elements.aranjament.addEventListener('change', updateIdeaHint);
+form.addEventListener('change', (e) => { if (e.target.matches('#form-selects select')) updateIdeaHint(); });
 
 // ===== Fluturi care zboară peste poza de sus =====
 // Fiecare fluture: culori (c1 = interior, c2 = margine), traseu, durată,
@@ -335,8 +334,7 @@ function openDetails(card, focusBack) {
   dtState = { p, card, index: 0, focusBack };
 
   // Categoria: „Tematică · mese albe rotunde" sau „Aranjament mese"
-  dt.querySelector('.dt-cat').textContent = p.kind === 'tematica'
-    ? `Tematică${p.tip ? ' · ' + p.tip.toLowerCase() : ''}` : 'Aranjament mese';
+  dt.querySelector('.dt-cat').textContent = `${p.catLabel}${p.subTitle ? ' · ' + p.subTitle.toLowerCase() : ''}`;
   dt.querySelector('.dt-title').textContent = p.title;
 
   // Specificații – doar câmpurile completate
@@ -347,15 +345,15 @@ function openDetails(card, focusBack) {
   priceEl.innerHTML = p.pret ? `<span class="dt-price-label">Preț</span>${esc(formatPrice(p.pret))}` : '';
   priceEl.hidden = !p.pret;
   const descEl = dt.querySelector('.dt-desc');
-  descEl.textContent = p.descriere;
-  descEl.hidden = !p.descriere;
+  descEl.innerHTML = p.descriere.map((x) => `<p>${esc(x)}</p>`).join('');
+  descEl.hidden = !p.descriere.length;
   const pts = dt.querySelector('.dt-points');
   pts.innerHTML = p.puncte.map((x) => `<li>${esc(x)}</li>`).join('');
   pts.hidden = !p.puncte.length;
 
   // Miniaturi
   dtThumbs.innerHTML = '';
-  p.photos.forEach((url, k) => {
+  p.thumbs.forEach((url, k) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Poza ${k + 1}`);
@@ -410,7 +408,8 @@ dt.querySelector('.dt-main').addEventListener('touchend', (e) => {
 dt.querySelector('.dt-book').addEventListener('click', (e) => {
   e.preventDefault();
   const { p } = dtState;
-  const field = form.elements[p.kind === 'tematica' ? 'tematica' : 'aranjament'];
+  const field = form.querySelector(`#form-selects select[data-cat="${CSS.escape(p.catId)}"]`);
+  if (!field) { closeDetails(); return; }
   if ([...field.options].some((o) => o.value === p.title)) field.value = p.title;
   updateIdeaHint();
   closeDetails();
@@ -422,89 +421,116 @@ dt.querySelector('.dt-book').addEventListener('click', (e) => {
 });
 
 /* =====================================================================
-   CONȚINUTUL DIN data/*.json
+   CONȚINUTUL DIN gen/continut.json
+   ---------------------------------------------------------------------
+   Fișierul e generat de scripts/genereaza.mjs din folderul continut/.
+   Fiecare categorie devine o secțiune, cu link în meniu, filtre (dacă are
+   subcategorii), carduri de produse, poze și o listă în formular.
    ===================================================================== */
 
-async function loadJSON(name) {
-  const res = await fetch(`data/${name}.json`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`data/${name}.json: ${res.status}`);
-  return res.json();
-}
+// Valurile dintre secțiuni (se folosesc pe rând)
+const WAVES = [
+  'M0,60 C300,0 600,100 900,50 C1140,10 1300,60 1440,40 L1440,0 L0,0 Z',
+  'M0,30 C360,90 720,10 1080,60 C1260,85 1360,50 1440,40 L1440,0 L0,0 Z',
+  'M0,50 C240,0 480,90 720,50 C960,10 1200,80 1440,30 L1440,0 L0,0 Z',
+];
+const HEAD_ANIMS = ['fade-up', 'fade-right', 'fade-left'];
+const waveTop = (i, light) => `
+      <svg class="wave wave-top${light ? ' wave-light' : ''}" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="${WAVES[(i - 1) % WAVES.length]}"></path>
+      </svg>`;
 
-// Transformă o intrare din JSON într-un „produs" cu tot ce trebuie pentru card și fereastra Detalii
-function toProduct(item, kind) {
-  const photos = (item.poze || []).map(img).filter(Boolean);
-  const cover = img(item.coperta) || photos[0] || '';
-  if (!photos.length && cover) photos.push(cover);
-  const specs = kind === 'tematica'
-    ? [['Dimensiuni', item.dimensiuni], ['Înălțime', item.inaltime], ['Capacitate', item.capacitate],
-      ['Consum', item.consum], ['Vârstă recomandată', item.varsta]]
-    : [['Capacitate', item.capacitate], ['Vârstă recomandată', item.varsta]];
+// Transformă un produs din JSON în ce folosesc cardul și fereastra Detalii
+function toProduct(item, cat) {
+  const sub = (cat.subcategorii || []).find((s) => s.id === item.subcategorie);
+  const poze = (item.poze || []).filter((x) => x && x.mare);
+  const specs = [['Dimensiuni', item.dimensiuni], ['Înălțime', item.inaltime], ['Capacitate', item.capacitate],
+    ['Consum', item.consum], ['Vârstă recomandată', item.varsta]];
   return {
-    kind,
-    title: String(item.nume || '').trim(),
-    slug: slugify(item.nume),
-    tip: String(item.tip_mese || '').trim(),
-    dimensiuni: String(item.dimensiuni || '').trim(),
-    inaltime: String(item.inaltime || '').trim(),
-    specs: specs.filter(([, v]) => v && String(v).trim()).map(([k, v]) => [k, String(v).trim()]),
-    pret: String(item.pret || '').trim(),
-    descriere: String(item.descriere || '').trim(),
-    puncte: (item.puncte || []).map((x) => String(x || '').trim()).filter(Boolean),
-    cover,
-    photos,
+    catId: cat.id,
+    catLabel: cat.formular || cat.titlu,
+    title: item.nume,
+    slug: item.id,
+    sub: sub ? sub.id : '',
+    subTitle: sub ? sub.titlu : '',
+    dimensiuni: item.dimensiuni || '',
+    inaltime: item.inaltime || '',
+    specs: specs.filter(([, v]) => v),
+    pret: item.pret || '',
+    descriere: item.descriere || [],
+    puncte: item.puncte || [],
+    photos: poze.map((x) => x.mare),
+    thumbs: poze.map((x) => x.mic),
+    cover: poze[0] ? poze[0].mic : '',
   };
 }
 
 // Textul mic de pe card: „7 × 6 m, înălțime 4 m · mese albe rotunde"
 function cardMeta(p) {
-  if (p.kind !== 'tematica') return '';
   let size = p.dimensiuni;
   if (p.inaltime) size = size ? `${size}, înălțime ${p.inaltime}` : `înălțime ${p.inaltime}`;
-  return [size, p.tip.toLowerCase()].filter(Boolean).join(' · ');
+  return [size, p.subTitle.toLowerCase()].filter(Boolean).join(' · ');
 }
 
-function cardHTML(p) {
+function cardHTML(p, anim) {
   const n = p.photos.length;
   const meta = cardMeta(p);
-  const isTheme = p.kind === 'tematica';
   return `
-  <article class="card reveal" data-anim="${isTheme ? 'zoom' : 'fade-up'}"${isTheme ? ` data-group="${esc(slugify(p.tip))}"` : ''}>
-    <a class="card-link" href="${esc(p.photos[0] || p.cover)}">
-      <div class="card-img"><img src="${esc(p.cover)}" alt="${isTheme ? 'Tematica' : 'Aranjament'} ${esc(p.title)}" loading="lazy">${n ? `<span class="badge">${n} ${n === 1 ? 'poză' : 'poze'}</span>` : ''}</div>
-      <h3>${esc(p.title)}</h3>${meta ? `
-      <p class="card-meta">${esc(meta)}</p>` : ''}
-    </a>
-    <button type="button" class="btn-details">Detalii <span aria-hidden="true">→</span></button>
-  </article>`;
+          <article class="card reveal" data-anim="${anim}"${p.sub ? ` data-group="${esc(p.sub)}"` : ''}>
+            <a class="card-link" href="${esc(p.photos[0] || '#')}">
+              <div class="card-img">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.catLabel)} ${esc(p.title)}" loading="lazy">` : ''}${n ? `<span class="badge">${n} ${n === 1 ? 'poză' : 'poze'}</span>` : ''}</div>
+              <h3>${esc(p.title)}</h3>${meta ? `
+              <p class="card-meta">${esc(meta)}</p>` : ''}
+            </a>
+            <button type="button" class="btn-details">Detalii <span aria-hidden="true">→</span></button>
+          </article>`;
 }
 
-// Desenează cardurile într-o grilă și leagă clicurile de fereastra Detalii
-function renderCards(grid, products) {
-  grid.innerHTML = products.map(cardHTML).join('');
-  [...grid.children].forEach((card, i) => {
-    productOf.set(card, products[i]);
+// O secțiune completă pentru o categorie
+function sectionHTML(cat, i, products) {
+  const alt = i % 2 === 1;
+  const head = HEAD_ANIMS[i % HEAD_ANIMS.length];
+  const cardAnim = i === 0 ? 'zoom' : 'fade-up';
+  const lead = (cat.descriere || []).map(esc).join('<br>');
+  const subs = (cat.subcategorii || []);
+  const poze = (cat.poze || []).filter((x) => x && x.mare);
+  return `
+    <section id="${esc(cat.id)}" class="section${alt ? ' section-alt' : ''}" data-cat="${esc(cat.id)}">${i > 0 ? waveTop(i, !alt) : ''}
+      <div class="container">
+        <h2 class="reveal" data-anim="${head}">${esc(cat.titlu)}</h2>${lead ? `
+        <p class="lead reveal" data-anim="${head}">${lead}</p>` : ''}${subs.length ? `
+        <div class="filters reveal" data-anim="fade-up" role="group" aria-label="Filtrează: ${esc(cat.titlu)}">
+          <button class="filter active" data-filter="all">Toate</button>${subs.map((s) => `
+          <button class="filter" data-filter="${esc(s.id)}">${esc(s.titlu)}</button>`).join('')}
+        </div>` : ''}${products.length ? `
+        <div class="grid stagger" data-products>${products.map((p) => cardHTML(p, cardAnim)).join('')}
+        </div>` : ''}${poze.length ? `
+        <div class="grid stagger${products.length ? ' photos-after' : ''}" data-photos>${poze.map((x, k) => `
+          <a class="photo card-img reveal" data-anim="flip" href="${esc(x.mare)}"><img src="${esc(x.mic)}" alt="${esc(cat.titlu)} – poza ${k + 1}" loading="lazy"></a>`).join('')}
+        </div>` : ''}
+      </div>
+    </section>`;
+}
+
+// Leagă clicurile dintr-o secțiune: carduri -> Detalii, poze -> galerie, filtre
+function wireSection(section, cat, products) {
+  const cards = [...section.querySelectorAll('[data-products] .card')];
+  cards.forEach((card, k) => {
+    productOf.set(card, products[k]);
     const link = card.querySelector('.card-link');
     link.addEventListener('click', (e) => { e.preventDefault(); openDetails(card, link); });
     card.querySelector('.btn-details').addEventListener('click', (e) => openDetails(card, e.currentTarget));
   });
-}
 
-// Filtrele de deasupra tematicilor: câte unul pentru fiecare tip de mese folosit (în ordinea din listă)
-function renderFilters(themes) {
-  const box = $('.filters');
-  box.querySelectorAll('.filter:not([data-filter="all"])').forEach((b) => b.remove());
-  const types = [...new Set(themes.map((p) => p.tip).filter(Boolean))];
-  types.forEach((t) => {
-    const b = document.createElement('button');
-    b.className = 'filter';
-    b.dataset.filter = slugify(t);
-    b.textContent = t;
-    box.appendChild(b);
-  });
-  box.hidden = types.length < 2; // un singur tip de mese – nu are rost să filtrăm
+  const photos = [...section.querySelectorAll('[data-photos] .photo')];
+  const urls = photos.map((a) => a.getAttribute('href'));
+  photos.forEach((a, k) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    openGallery({ photos: urls, title: cat.titlu, start: k }, a);
+  }));
 
-  const cards = $('#tematici-grid').querySelectorAll('.card');
+  const box = section.querySelector('.filters');
+  if (!box) return;
   box.querySelectorAll('.filter').forEach((btn) => {
     btn.addEventListener('click', () => {
       box.querySelectorAll('.filter').forEach((x) => x.classList.toggle('active', x === btn));
@@ -525,36 +551,39 @@ function renderFilters(themes) {
   });
 }
 
-// Opțiunile din formular: produsele, înaintea opțiunii „Altă … (idee proprie)"
-function fillSelect(select, products) {
-  select.querySelectorAll('option[data-auto]').forEach((o) => o.remove());
-  const custom = select.querySelector('option[value*="idee proprie"]');
-  products.forEach((p) => {
-    const o = new Option(p.title, p.title);
-    o.dataset.auto = '';
-    select.insertBefore(o, custom);
-  });
+// Linkurile din meniu: textul complet pe calculator, cel scurt pe telefon
+function renderNav(cats) {
+  navRow.innerHTML = cats.map((c) => {
+    const full = c.meniu || c.titlu;
+    const short = c.meniu_scurt || full;
+    const label = short === full ? esc(full) : `<span class="lbl-full">${esc(full)}</span><span class="lbl-short">${esc(short)}</span>`;
+    return `<a href="#${esc(c.id)}">${label}</a>`;
+  }).join('');
+  navLinks = [...navRow.querySelectorAll('a')];
+  sections = navLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  updateNavFade();
 }
 
-function renderExterior(ext) {
-  setText('#exterior-titlu', ext.titlu);
-  setText('#exterior-text', ext.text);
-  const items = (ext.poze || []).map((x) => ({
-    full: img(x.poza), thumb: img(x.miniatura) || img(x.poza), alt: String(x.descriere || '').trim(),
-  })).filter((x) => x.full);
-  const photos = items.map((x) => x.full);
-  const title = ext.titlu || 'Spațiu exterior';
-  const grid = $('#exterior-grid');
-  grid.innerHTML = items.map((x) => `
-    <a class="photo card-img reveal" data-anim="flip" href="${esc(x.full)}"><img src="${esc(x.thumb)}" alt="${esc(x.alt || title)}" loading="lazy"></a>`).join('');
-  [...grid.children].forEach((a, i) => {
-    a.addEventListener('click', (e) => { e.preventDefault(); openGallery({ photos, title, start: i }, a); });
-  });
+// Listele din formular: câte una pentru fiecare categorie cu produse, cu opțiunea „Altă … (idee proprie)" la final
+function renderSelects(cats) {
+  const box = $('#form-selects');
+  box.innerHTML = cats.filter((c) => (c.produse || []).length).map((c) => {
+    const label = c.formular || c.titlu;
+    const other = c.formular_alta || 'Altă variantă';
+    return `
+            <label>${esc(label)}
+              <select name="cat-${esc(c.id)}" data-cat="${esc(c.id)}" data-label="${esc(label)}">
+                <option value="">– alege –</option>${c.produse.map((p) => `
+                <option value="${esc(p.nume)}">${esc(p.nume)}</option>`).join('')}
+                <option value="${esc(other)} (idee proprie)">✨ ${esc(other)} – spune-ne ideea ta și găsim împreună soluția</option>
+              </select>
+            </label>`;
+  }).join('');
 }
 
 function renderGeneral(g) {
   // Sus: poza, titlul (cuvânt cu cuvânt, pentru animație), textul și butonul
-  if (g.hero_poza) $('#hero-img').src = img(g.hero_poza);
+  if (g.hero_poza) { const h = $('#hero-img'); if (h.getAttribute('src') !== g.hero_poza) h.src = g.hero_poza; }
   const words = String(g.hero_titlu || '').trim().split(/\s+/).filter(Boolean);
   const accent = String(g.hero_titlu_evidentiat || '').trim();
   const title = $('#hero-title');
@@ -565,10 +594,6 @@ function renderGeneral(g) {
   }
   setText('#hero-sub', g.hero_subtitlu);
   setText('#hero-cta', g.hero_buton);
-  setText('#tematici-titlu', g.tematici_titlu);
-  setText('#tematici-text', g.tematici_text);
-  setText('#mese-titlu', g.aranjamente_titlu);
-  setText('#mese-text', g.aranjamente_text);
 
   // Contact
   if (g.whatsapp) CONTACT.whatsapp = intlPhone(g.whatsapp);
@@ -593,34 +618,44 @@ function renderGeneral(g) {
 
 function showLoadError(err) {
   console.error('Nu s-a putut încărca conținutul:', err);
-  const msg = '<p class="load-error">Conținutul nu s-a putut încărca. Reîncarcă pagina; dacă problema rămâne, verifică fișierele din folderul data/.</p>';
-  ['#tematici-grid', '#mese-grid', '#exterior-grid'].forEach((s) => { if (!$(s).children.length) $(s).innerHTML = msg; });
+  $('#sectiuni').innerHTML = `
+    <section class="section"><div class="container"><p class="load-error">Conținutul nu s-a putut încărca. Reîncarcă pagina.
+    Dacă vezi site-ul pe calculator, rulează întâi <code>npm run build</code> (vezi README.md).</p></div></section>`;
 }
 
 async function loadContent() {
-  const [general, tematici, aranjamente, exterior] = await Promise.all(
-    ['general', 'tematici', 'aranjamente', 'exterior'].map((n) => loadJSON(n).catch((err) => { showLoadError(err); return null; })),
-  );
-  if (general) renderGeneral(general);
-  if (tematici) {
-    const themes = tematici.map((t) => toProduct(t, 'tematica')).filter((p) => p.title);
-    renderCards($('#tematici-grid'), themes);
-    renderFilters(themes);
-    fillSelect(form.elements.tematica, themes);
-  }
-  if (aranjamente) {
-    const sets = aranjamente.map((t) => toProduct(t, 'aranjament')).filter((p) => p.title);
-    renderCards($('#mese-grid'), sets);
-    fillSelect(form.elements.aranjament, sets);
-  }
-  if (exterior) renderExterior(exterior);
+  let data;
+  try {
+    const res = await fetch('gen/continut.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`gen/continut.json: ${res.status}`);
+    data = await res.json();
+  } catch (err) { showLoadError(err); return; }
+
+  const cats = data.categorii || [];
+  renderGeneral(data.general || {});
+
+  // Secțiunile
+  const productsByCat = cats.map((c) => (c.produse || []).map((p) => toProduct(p, c)).filter((p) => p.title));
+  $('#sectiuni').innerHTML = cats.map((c, i) => sectionHTML(c, i, productsByCat[i])).join('');
+  cats.forEach((c, i) => wireSection(document.getElementById(c.id), c, productsByCat[i]));
+
+  // Secțiunea de contact continuă alternanța de culori și valul de sus
+  const contact = $('#contact');
+  const contactAlt = cats.length % 2 === 1;
+  contact.classList.toggle('section-alt', contactAlt);
+  const cw = contact.querySelector('.wave-top');
+  if (cw) cw.classList.toggle('wave-light', cats.length > 0 && !contactAlt);
+
+  renderNav(cats);
+  renderSelects(cats);
+  updateIdeaHint();
   observeReveal();
   fitLogo();
 
   // Deschide direct un produs dacă adresa are #detalii-<nume>
   const deepLink = location.hash.match(/^#detalii-(.+)$/);
   if (deepLink) {
-    const cards = [...document.querySelectorAll('#tematici-grid .card, #mese-grid .card')];
+    const cards = [...document.querySelectorAll('#sectiuni .card')];
     const key = decodeURIComponent(deepLink[1]);
     // potrivire exactă; altfel un link mai vechi, scurt (ex. #detalii-gala pentru „Gala – Eveniment festiv")
     const card = cards.find((c) => productOf.get(c)?.slug === key)
@@ -632,6 +667,7 @@ async function loadContent() {
     if (target) target.scrollIntoView();
   }
   onScroll();
+  navNudge();
 }
 
 /* =====================================================================
@@ -648,8 +684,9 @@ function updateNavFade() {
 navRow.addEventListener('scroll', updateNavFade, { passive: true });
 window.addEventListener('resize', updateNavFade);
 updateNavFade();
-// La deschiderea paginii: un mic „ghiont" stânga-dreapta, ca să se vadă că rândul se derulează
-if (navRow.classList.contains('can-right') && !reduceMotion) {
+// După ce apar linkurile: un mic „ghiont" stânga-dreapta, ca să se vadă că rândul se derulează
+function navNudge() {
+  if (!navRow.classList.contains("can-right") || reduceMotion) return;
   setTimeout(() => {
     if (navRow.scrollLeft > 2) return; // utilizatorul a derulat deja
     navRow.scrollTo({ left: 60, behavior: 'smooth' });
@@ -671,8 +708,9 @@ const progress = $('.scroll-progress');
 const backToTop = $('.back-to-top');
 const hero = $('.hero');
 const parallaxEls = document.querySelectorAll('[data-speed]');
-const navLinks = document.querySelectorAll('.nav a[href^="#"]:not(.btn)');
-const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
+// Linkurile din meniu și secțiunile lor (completate de renderNav, după încărcarea conținutului)
+let navLinks = [];
+let sections = [];
 
 let ticking = false;
 
