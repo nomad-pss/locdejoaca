@@ -81,9 +81,9 @@ content:
         type: string
         description: 'Ex.: Candy House. Gol = numele folderului.'
       - name: ordine
-        label: Ordine
+        label: Ordine (de obicei gol)
         type: number
-        description: Poziția față de celelalte de pe același nivel (crescător). Recomandat din 10 în 10 (10, 20, 30). Gol = după prefixul folderului, apoi alfabetic.
+        description: 'Lasă gol: ordinea o dă numărul din fața numelui folderului (10-, 20-, 30-). Completează doar dacă vrei să muți ceva fără să redenumești folderul – are prioritate față de număr.'
       - name: dimensiuni
         label: Dimensiuni (produs)
         type: string

@@ -25,12 +25,12 @@ continut/
     _info.md
     10-mese-albe-rotunde/            ← subcategorie (OPȚIONALĂ)
       _info.md
-      candy-house/                   ← produs
+      10-candy-house/                ← produs (numărul dă ordinea)
         _info.md
         01.jpg, 02.jpg ...
   20-aranjamente-mese/               ← categorie cu produse direct, fără subcategorii
     _info.md
-    picnic-pe-pernute/
+    10-picnic-pe-pernute/
       _info.md
       01.jpg ...
   30-spatiu-exterior/                ← categorie doar cu poze, fără produse
@@ -41,13 +41,13 @@ continut/
 ## Reguli de conținut
 - Fișierul de text se numește `_info.md` la toate nivelurile.
 - Format `_info.md`: front-matter YAML între `---` și `---`, apoi text liber (descrierea).
-  - categorie/subcategorie: `titlu`, `ordine` (opțional). Doar categorie, opționale: `meniu`, `meniu_scurt`
+  - categorie/subcategorie: `titlu` (opțional). Doar categorie, opționale: `meniu`, `meniu_scurt`
     (text în meniu / pe telefon), `formular` (eticheta listei din formular), `formular_alta` (ex. „Altă tematică").
-  - produs: `nume`, `dimensiuni`, `inaltime`, `pret`, `ordine` (toate opționale); în plus, opționale:
+  - produs: `nume`, `dimensiuni`, `inaltime`, `pret` (toate opționale); în plus, opționale:
     `capacitate`, `consum`, `varsta`.
   - textul de sub front-matter = descrierea afișată pe site (poate lipsi). La produse, rândurile care încep
     cu `- ` devin lista cu bife din fereastra „Detalii"; restul = paragrafe.
-- Prefixul numeric din numele folderelor (`10-`, `20-`) NU se afișează pe site.
+- Prefixul numeric din numele folderelor (`10-`, `20-`) dă ordinea și NU se afișează pe site (nici în id-uri/linkuri).
 - Dacă lipsește `titlu`/`nume`, se folosește numele folderului, formatat frumos (`candy-house` → „Candy House").
 - Câmpurile lipsă nu se afișează deloc (fără etichete goale).
 - Subcategoria e opțională: o categorie poate conține subcategorii, direct produse sau direct poze.
@@ -57,13 +57,17 @@ continut/
 - Orice fișier/folder care începe cu `_` sau `.` (în afară de `_info.md`) se ignoră (ex. `_model-produs`).
 
 ## Sortare (categorii, subcategorii, produse – aceeași regulă)
-1. după câmpul `ordine`, crescător;
-2. la egalitate sau dacă lipsește, după prefixul numeric al folderului;
-3. apoi alfabetic după nume/titlu (fără a ține cont de diacritice și majuscule).
+**Decizia utilizatorului: ordinea se dă DOAR prin numărul din fața numelui folderului** (`10-`, `20-`, `30-`),
+numerotat din 10 în 10. Toate folderele din `continut/` sunt numerotate; câmpul `ordine` NU se folosește în `_info.md`.
+Un produs/categorie nou(ă) primește un folder cu număr (ex. `50-dinozauri`).
 
-Elementele fără `ordine` vin după cele cu `ordine`.
-Dacă două elemente de pe același nivel au aceeași valoare la `ordine`, scriptul afișează un avertisment în log,
-dar NU oprește generarea site-ului. Recomandare: numerotare din 10 în 10 (10, 20, 30).
+Ce face scriptul (rămâne compatibil cu `ordine`, care se poate pune din Pages CMS):
+1. câmpul `ordine` din `_info.md`, dacă există (are prioritate);
+2. prefixul numeric al folderului;
+3. alfabetic după nume/titlu (fără diacritice și majuscule).
+
+Elementele fără `ordine` vin după cele cu `ordine`; cele fără număr vin după cele numerotate.
+La `ordine` duplicată pe același nivel, scriptul afișează un avertisment, dar NU oprește generarea.
 
 ## Verificare locală
 `PORNESTE-SITE.bat` (dublu-click) sau `npm start`: rulează `scripts/server.mjs`, care generează datele, pornește

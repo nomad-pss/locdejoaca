@@ -10,7 +10,6 @@ nume: Candy House
 dimensiuni: 7 × 6 m
 inaltime: 4 m
 pret: 450
-ordine: 10
 ---
 Descrierea produsului. Poate avea mai multe paragrafe.
 
@@ -34,7 +33,8 @@ Un folder în interiorul categoriei, de ex. `continut/10-tematici-petreceri/50-m
 
 ## Adaug un produs
 1. Copiază folderul `continut/_model-produs` în categoria sau subcategoria dorită.
-2. Redenumește copia, de ex. `dinozauri` (fără `_` la început!).
+2. Redenumește copia cu un număr în față, după locul în care vrei să apară, de ex. `50-dinozauri`
+   (fără `_` la început!). Numărul nu apare pe site.
 3. Completează `_info.md` și pune pozele în folder.
 
 ## Adaug poze
@@ -43,13 +43,14 @@ Pune pozele (`.jpg`, `.png`, `.webp`) în folderul produsului sau al categoriei.
 scriptul le micșorează pentru site, iar originalele rămân neatinse.
 
 ## Schimb ordinea
-Ordinea se stabilește, pe fiecare nivel, așa:
-1. după `ordine:` din `_info.md` (crescător);
-2. apoi după numărul din fața folderului (`10-`, `20-`);
-3. apoi alfabetic.
+Ordinea o dă **numărul din fața numelui folderului**, la toate nivelurile (categorii, subcategorii, produse):
+`10-candy-house`, `20-cartoons`, `30-circul-vesel` … Numărul nu apare pe site și nu schimbă linkurile.
 
-Folosește numere din 10 în 10 (10, 20, 30), ca să poți pune ușor ceva între ele (de ex. 15).
-Dacă două elemente au aceeași `ordine`, scriptul te avertizează, dar site-ul se generează oricum.
+Ca să muți ceva, redenumește folderul. Folosește numere din 10 în 10, ca să poți pune ușor ceva între ele
+(de ex. `15-produs-nou` între `10-` și `20-`). Folderele fără număr vin la final, în ordine alfabetică.
+
+Nu e nevoie de câmpul `ordine` în `_info.md`. Dacă totuși îl completezi (de ex. din Pages CMS, unde nu poți
+redenumi folderele), el are prioritate față de numărul din numele folderului.
 
 Ce începe cu `_` sau `.` e ignorat (de ex. `_model-produs`), deci acolo poți ține șabloane sau poze nefolosite.
 
@@ -68,7 +69,7 @@ O singură dată: instalează [Node.js](https://nodejs.org) (varianta LTS).
    La fel la modificări în `index.html`, `css/` sau `js/`.
 
 Fereastra trebuie să rămână deschisă cât lucrezi. **Pentru oprire, închide fereastra.**
-Tot acolo apar avertismentele (de ex. două produse cu aceeași `ordine`) și erorile.
+Tot acolo apar avertismentele (de ex. un produs fără poze) și erorile.
 
 Dacă vrei doar să regenerezi datele o dată, fără server: dublu-click pe **`GENEREAZA-SITE.bat`**.
 

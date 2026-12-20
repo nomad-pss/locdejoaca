@@ -1,6 +1,5 @@
 ---
 nume: Gala – Eveniment festiv
-ordine: 40
 ---
 Mese rotunde cu fețe de masă albe și scaune albe, pentru evenimentele festive.
 
