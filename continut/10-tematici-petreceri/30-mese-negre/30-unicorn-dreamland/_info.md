@@ -1,5 +1,6 @@
 ---
 nume: Unicorn Dreamland
+pret: 0
 ---
 Lumea unicornilor, în culori pastel: castel gonflabil cu unicorni și decor asortat.
 

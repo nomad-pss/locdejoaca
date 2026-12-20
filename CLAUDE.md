@@ -43,7 +43,9 @@ continut/
 - Format `_info.md`: front-matter YAML între `---` și `---`, apoi text liber (descrierea).
   - categorie/subcategorie: `titlu` (opțional). Doar categorie, opționale: `meniu`, `meniu_scurt`
     (text în meniu / pe telefon), `formular` (eticheta listei din formular), `formular_alta` (ex. „Altă tematică").
-  - produs: `nume`, `dimensiuni`, `inaltime`, `pret` (toate opționale); în plus, opționale:
+  - produs: `nume`, `dimensiuni`, `inaltime`, `pret` (toate opționale). `pret` e text liber: implicit `0`
+    (în șablon, în toate produsele și ca default în Pages CMS); `0`/`0 lei`/gol = nu se afișează. Suma simplă sau
+    textul terminat în cifră fără monedă primește „lei" (main.js `formatPrice`). În plus, opționale:
     `capacitate`, `consum`, `varsta`.
   - textul de sub front-matter = descrierea afișată pe site (poate lipsi). La produse, rândurile care încep
     cu `- ` devin lista cu bife din fereastra „Detalii"; restul = paragrafe.

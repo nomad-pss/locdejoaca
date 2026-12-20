@@ -1,5 +1,6 @@
 ---
 nume: Trambulina Crăciun
+pret: 0
 ---
 Trambulină cu plasă de protecție și căsuță gonflabilă de Crăciun cu tobogan.
 

@@ -1,5 +1,6 @@
 ---
 nume: Corturi
+pret: 0
 ---
 Căsuțe tip cort, cuburi mari de construit și bile colorate – un loc de joacă de explorat, cu masă de picnic din paleți.
 

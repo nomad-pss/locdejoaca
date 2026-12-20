@@ -61,6 +61,9 @@ function prettyName(base) {
 
 const str = (v) => (v === null || v === undefined ? '' : String(v).trim());
 
+// Prețul 0 (valoarea implicită din șablon / Pages CMS) înseamnă „fără preț": 0, 0,00, „0 lei"
+const isZeroPrice = (v) => /^0+([.,]0+)?\s*(lei|ron)?$/i.test(str(v));
+
 // Elimină marcajele Markdown simple din text (**, _, `, linkuri), păstrând cuvintele
 function plainInline(s) {
   return s
@@ -269,7 +272,7 @@ async function readProduct(dirAbs, folder, catId, subId, outDir) {
     capacitate: str(d.capacitate),
     consum: str(d.consum),
     varsta: str(d.varsta),
-    pret: str(d.pret),
+    pret: isZeroPrice(d.pret) ? '' : str(d.pret), // 0 (valoarea implicită) = prețul nu apare
     descriere: info.body.descriere,
     puncte: info.body.puncte,
     poze: photoList(dirAbs, images, `${outDir}/${id}`),

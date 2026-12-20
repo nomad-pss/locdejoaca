@@ -18,6 +18,11 @@ Descrierea produsului. Poate avea mai multe paragrafe.
 ```
 Între cele două rânduri `---` sunt câmpurile. Dedesubt e descrierea. Orice câmp poate lipsi – ce lipsește nu apare pe site.
 
+**Prețul** (`pret`) poate fi:
+- o sumă: `pret: 450` → pe site „Preț 450 lei” („lei” se adaugă singur);
+- un text: `pret: De la 300 la 500` → „De la 300 la 500 lei”; `pret: de la 450 lei / 3 ore` rămâne exact așa;
+- `pret: 0` (valoarea implicită) sau gol → prețul **nu apare** pe site.
+
 ## Adaug o categorie
 1. Fă un folder nou în `continut/`, de ex. `40-jocuri-de-petrecere` (fără spații și diacritice).
 2. Pune în el un `_info.md` cu `titlu: Jocuri de petrecere` și, dedesubt, textul de sub titlu.

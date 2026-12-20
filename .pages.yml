@@ -95,7 +95,8 @@ content:
       - name: pret
         label: Preț (produs)
         type: string
-        description: 'Doar suma (ex. 450) apare ca „Preț 450 lei"; sau un text întreg (ex. de la 450 lei / 3 ore). Gol = nu apare.'
+        default: '0'
+        description: 'Suma (ex. 450 → „Preț 450 lei") sau un text întreg (ex. De la 300 la 500 → „De la 300 la 500 lei"; de la 450 lei / 3 ore). 0 sau gol = prețul nu apare pe site.'
       - name: capacitate
         label: Capacitate (produs, opțional)
         type: string

@@ -1,5 +1,6 @@
 ---
 nume: Crăciun Expres
+pret: 0
 ---
 Trenulețul gonflabil al lui Moș Crăciun, cu bastoane de bomboane și decor de sărbătoare – ideal pentru petrecerile de iarnă.
 

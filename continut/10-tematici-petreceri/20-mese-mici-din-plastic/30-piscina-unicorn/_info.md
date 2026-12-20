@@ -1,5 +1,6 @@
 ---
 nume: Piscina Unicorn
+pret: 0
 ---
 Piscină cu bile colorate, cu unicorn și tobogan – preferata celor mici.
 

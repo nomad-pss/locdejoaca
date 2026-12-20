@@ -1,5 +1,6 @@
 ---
 nume: Jungla
+pret: 0
 ---
 Aventură în junglă: castel gonflabil cu palmieri, girafă, elefant și tobogane.
 

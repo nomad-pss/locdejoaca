@@ -1,5 +1,6 @@
 ---
 nume: Block Fun
+pret: 0
 ---
 Un castel gonflabil construit parcă din cuburi colorate, cu tobogan.
 

@@ -1,5 +1,6 @@
 ---
 nume: Play Station
+pret: 0
 ---
 Castel gonflabil cu ursuleți și turnulețe, plus spațiu de joacă pentru toată gașca.
 

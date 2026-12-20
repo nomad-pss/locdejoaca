@@ -1,5 +1,6 @@
 ---
 nume: Mini-party
+pret: 0
 ---
 Mese și scaune mici, din plastic colorat, potrivite pentru cei mai mici invitați.
 

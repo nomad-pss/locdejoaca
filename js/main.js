@@ -30,12 +30,16 @@ const intlPhone = (s) => {
   if (d.startsWith('0')) return `40${d.slice(1)}`;
   return d;
 };
-// Prețul: o sumă simplă primește „lei" (10 -> 10 lei; 1500 -> 1.500 lei); un text („de la 999 lei / 3 ore") rămâne cum e scris
+// Prețul: o sumă simplă primește „lei" (10 -> 10 lei; 1500 -> 1.500 lei); un text rămâne cum e scris,
+// iar dacă se termină cu o sumă și nu pomenește moneda primește și el „lei" („De la 300 la 500" -> „De la 300 la 500 lei")
 const formatPrice = (s) => {
   const v = String(s || '').trim();
-  if (!/^\d+([.,]\d+)?$/.test(v)) return v;
-  const [int, dec] = v.split(/[.,]/);
-  return `${int.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${dec ? ',' + dec : ''} lei`;
+  if (/^\d+([.,]\d+)?$/.test(v)) {
+    const [int, dec] = v.split(/[.,]/);
+    return `${int.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${dec ? ',' + dec : ''} lei`;
+  }
+  if (/\d$/.test(v) && !/(lei|ron|€|eur)/i.test(v)) return `${v} lei`;
+  return v;
 };
 const setText = (sel, text) => { const el = $(sel); if (el && text) el.textContent = text; };
 
