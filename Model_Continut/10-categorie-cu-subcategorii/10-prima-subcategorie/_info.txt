@@ -1,0 +1,6 @@
+---
+# SUBCATEGORIE (ca „Mese albe rotunde").
+# Apare: un buton de filtrare în secțiunea categoriei. În ea pui foldere de produse.
+
+titlu: Mese albe rotunde
+---

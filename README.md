@@ -23,6 +23,13 @@ Descrierea produsului. Poate avea mai multe paragrafe.
 - un text: `pret: De la 300 la 500` → „De la 300 la 500 lei”; `pret: de la 450 lei / 3 ore` rămâne exact așa;
 - `pret: 0` (valoarea implicită) sau gol → prețul **nu apare** pe site.
 
+## Model gata făcut: `Model_Continut/`
+În folderul **`Model_Continut/`** (în afara lui `continut/`, deci site-ul nu îl citește) e câte un exemplu complet
+pentru fiecare fel de categorie: cu subcategorii, cu produse direct și doar cu poze, plus `_general.txt`.
+Fișierele sunt `.txt` (se deschid ușor în Notepad) și au explicații pe rândurile cu `#`.
+Copiezi în `continut/` ce îți trebuie, redenumești folderele și **schimbi `_info.txt` în `_info.md`**.
+Detalii în `Model_Continut/CITESTE-MA.txt`.
+
 ## Adaug o categorie
 1. Fă un folder nou în `continut/`, de ex. `40-jocuri-de-petrecere` (fără spații și diacritice).
 2. Pune în el un `_info.md` cu `titlu: Jocuri de petrecere` și, dedesubt, textul de sub titlu.

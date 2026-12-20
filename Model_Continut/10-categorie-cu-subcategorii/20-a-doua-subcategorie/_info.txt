@@ -1,0 +1,6 @@
+---
+# SUBCATEGORIE (ca „Mese negre").
+# Apare: un buton de filtrare în secțiunea categoriei. În ea pui foldere de produse.
+
+titlu: Mese negre
+---

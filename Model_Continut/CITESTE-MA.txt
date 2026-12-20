@@ -1,0 +1,39 @@
+MODEL DE CONȚINUT – Kastelul Vesel
+==================================
+
+Acest folder e doar un MODEL. Site-ul NU îl citește. Site-ul se construiește din folderul continut/.
+
+Aici găsești câte un exemplu pentru fiecare fel de categorie:
+
+  10-categorie-cu-subcategorii/      ca „Tematici petreceri": categorie > subcategorii > produse
+  20-categorie-cu-produse-direct/    ca „Aranjamente mese": categorie > produse (fără filtre)
+  30-categorie-doar-cu-poze/         ca „Spațiu exterior": categorie cu poze, fără produse
+
+  _general.txt                       model pentru continut/_general.md (telefon, email, texte de sus)
+
+
+CUM FOLOSEȘTI MODELUL
+---------------------
+1. Copiază folderul de care ai nevoie în continut/
+   (o categorie întreagă, o subcategorie sau doar un produs).
+2. Redenumește folderele: un număr în față (dă ordinea) + numele, fără spații și fără diacritice.
+   Exemplu: 10-primul-produs  ->  50-dinozauri
+3. Redenumește fișierul _info.txt în _info.md   (IMPORTANT: altfel site-ul nu îl vede).
+   În Windows: Explorer > View (Vizualizare) > bifează „File name extensions"
+   ca să vezi și să poți schimba terminația .txt.
+4. Completează textul din _info.md și pune pozele în folder (01.jpg, 02.jpg ...).
+   Prima poză e cea de pe card.
+5. Șterge fișierul „PUNE POZELE AICI.txt" (sau lasă-l: site-ul îl ignoră).
+
+
+REGULI SCURTE
+-------------
+- Ordinea = numărul din fața folderului (10, 20, 30 ...). Folosește pași de 10 ca să poți
+  strecura ceva între două elemente (de ex. 15-).
+- Numărul nu apare pe site. Numele de pe site se scrie în _info.md (titlu: / nume:).
+- Un subfolder care are la rândul lui subfoldere = subcategorie. Unul cu poze = produs.
+- Orice câmp poate lipsi. Ce lipsește nu apare pe site.
+- Rândurile care încep cu # sunt explicații pentru tine; site-ul le ignoră. Le poți șterge.
+- Două produse nu trebuie să aibă același nume de folder (fără număr), nici în categorii diferite:
+  numele folderului devine linkul produsului (ex. #detalii-dinozauri).
+- Tot ce începe cu _ sau . e ignorat de site (de ex. _model-produs).

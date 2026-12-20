@@ -1,0 +1,17 @@
+---
+# CATEGORIE cu subcategorii (ca „Tematici petreceri").
+# Apare: buton în meniu, secțiune pe pagină cu butoane de filtrare, listă în formularul de rezervare.
+
+# Titlul secțiunii de pe site
+titlu: Tematici petreceri
+
+# Opțional – textul din meniu (dacă vrei mai scurt decât titlul)
+meniu: Tematici
+# Opțional – textul din meniu pe telefon
+meniu_scurt: Tematici
+# Opțional – eticheta listei din formularul de rezervare
+formular: Tematică
+# Opțional – ultima variantă din listă, pentru o idee proprie a clientului
+formular_alta: Altă tematică
+---
+Textul de sub titlul secțiunii. Ex.: Alege tematica preferată pentru petrecerea copilului tău.

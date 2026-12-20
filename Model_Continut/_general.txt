@@ -1,0 +1,21 @@
+---
+# Model pentru continut/_general.md (datele generale ale site-ului).
+# Rândurile care încep cu # sunt explicații; site-ul le ignoră.
+
+# Textul mare de sus: „Petreceri de neuitat pentru copii" (ultimul cuvânt e colorat)
+hero_titlu: Petreceri de neuitat pentru
+hero_titlu_evidentiat: copii
+hero_subtitlu: Tematici gonflabile, aranjamente de mese și spațiu exterior – totul într-un singur loc.
+hero_buton: Cere o rezervare
+
+# Poza de sus: un fișier din continut/ (de ex. _poza-principala.jpg)
+hero_poza: _poza-principala.jpg
+
+# Contact (numerele între ghilimele)
+telefon: "0700 000 000"
+whatsapp: "0700 000 000"
+email: "adresa@exemplu.ro"
+adresa: Strada Exemplu 1, Oraș
+# Link Google Maps sau linkul de „Încorporează o hartă" (https://www.google.com/maps/embed?...)
+google_maps:
+---

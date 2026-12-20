@@ -1,0 +1,11 @@
+---
+# CATEGORIE cu produse direct, fără subcategorii (ca „Aranjamente mese").
+# Apare: buton în meniu, secțiune cu carduri (fără filtre), listă în formularul de rezervare.
+
+titlu: Aranjamente mese
+meniu: Aranjamente mese
+meniu_scurt: Aranjamente
+formular: Aranjament mese
+formular_alta: Alt aranjament
+---
+De la picnic pe pernuțe la eveniment festiv.

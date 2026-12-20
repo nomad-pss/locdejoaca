@@ -1,0 +1,23 @@
+---
+# PRODUS. Apare: card cu prima poză + fereastra „Detalii" cu toate pozele.
+# Orice câmp poate lipsi; ce lipsește nu apare pe site.
+
+nume: Jungla
+dimensiuni: 5 × 5 m
+inaltime: 3,5 m
+
+# Preț: o sumă (450 -> „Preț 450 lei"), un text (De la 300 la 500 -> „De la 300 la 500 lei")
+# sau 0 = prețul NU apare pe site.
+pret: 0
+
+# Opționale (șterge # din față ca să le folosești):
+# capacitate: până la 30 de copii
+# consum: 2 kW
+# varsta: 3–10 ani
+---
+Descrierea produsului, într-unul sau mai multe paragrafe. Apare în fereastra „Detalii".
+
+Rândurile care încep cu liniuță apar ca listă cu bife:
+
+- Ce include produsul
+- Alt avantaj

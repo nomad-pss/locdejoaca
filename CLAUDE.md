@@ -15,7 +15,7 @@
 - Toate căile din site sunt relative (site-ul merge și într-un subfolder, ex. `utilizator.github.io/locdejoaca/`).
 - Pozele originale din `continut/` nu se modifică niciodată.
 
-## Structura `continut/`
+## Structura `continut/` (model de copiat, cu fișiere `.txt`: `Model_Continut/`, nu e citit de script)
 ```
 continut/
   _general.md                        ← texte hero, telefon, WhatsApp, email, adresă, Google Maps, hero_poza

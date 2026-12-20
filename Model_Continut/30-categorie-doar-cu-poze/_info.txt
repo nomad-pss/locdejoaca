@@ -1,0 +1,9 @@
+---
+# CATEGORIE doar cu poze, fără produse (ca „Spațiu exterior").
+# Apare: buton în meniu și o secțiune cu galerie de poze. Nu apare în formularul de rezervare.
+# Pozele se pun direct în acest folder: 01.jpg, 02.jpg ...
+
+titlu: Spațiu exterior
+meniu_scurt: Exterior
+---
+Spațiu în aer liber pentru părinți și copii.
